@@ -1,0 +1,46 @@
+{
+	"name": "@okfit/okf",
+	"version": "0.0.0",
+	"private": true,
+	"description": "okfit's shared OKF knowledge bundles",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/okfit-dev/okf.git"
+	},
+	"license": "MIT",
+	"author": {
+		"name": "C. Spencer Beggs",
+		"email": "spencer@savvyweb.systems",
+		"url": "https://savvyweb.systems"
+	},
+	"type": "module",
+	"scripts": {
+		"lint": "biome check --max-diagnostics=none",
+		"lint:fix": "biome check --write --max-diagnostics=none",
+		"lint:md": "markdownlint-cli2 --config ./lib/configs/.markdownlint-cli2.jsonc",
+		"lint:md:fix": "markdownlint-cli2 --config ./lib/configs/.markdownlint-cli2.jsonc --fix",
+		"prepare": "husky"
+	},
+	"devDependencies": {
+		"@okfit/plugin": "catalog:okfit",
+		"@savvy-web/silk": "catalog:silk",
+		"@types/node": "^26.6.0"
+	},
+	"engines": {
+		"node": ">=24.11.0"
+	},
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "12.29.0",
+			"onFail": "download"
+		},
+		"runtime": [
+			{
+				"name": "node",
+				"version": "26.14.0",
+				"onFail": "ignore"
+			}
+		]
+	}
+}
