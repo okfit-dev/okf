@@ -6,6 +6,7 @@ name: silk
 on:
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, edited]
   merge_group:
 
 permissions:
@@ -64,19 +65,19 @@ jobs:
                   "kind": "run",
                   "id": "commits",
                   "name": "Conventional Commits",
-                  "command": "base=\"$(jq -r '.pull_request.base.sha // .merge_group.base_sha' \"$GITHUB_EVENT_PATH\")\"; pnpm exec commitlint --config lib/configs/commitlint.config.ts --from \"$base\" --to HEAD --verbose"
+                  "command": "if jq -e '.merge_group' \"$GITHUB_EVENT_PATH\" >/dev/null; then echo \"Merge group: the queue builds its squash commit from the pull request title and commits, which the pull request run checked.\"; exit 0; fi; base=\"$(jq -r '.pull_request.base.sha // .merge_group.base_sha' \"$GITHUB_EVENT_PATH\")\"; pnpm exec commitlint --config lib/configs/commitlint.config.ts --from \"$base\" --to HEAD --verbose"
                 },
                 {
                   "kind": "run",
                   "id": "title",
                   "name": "PR Title",
-                  "command": "title=\"$(jq -r '.pull_request.title // empty' \"$GITHUB_EVENT_PATH\")\"; if [ -z \"$title\" ]; then echo \"No pull request title: a merge group run.\"; exit 0; fi; printf '%s\\n\\nSigned-off-by: pull request title <noreply@github.com>\\n' \"$title\" | pnpm exec commitlint --config lib/configs/commitlint.config.ts"
+                  "command": "title=\"$(jq -r '.pull_request.title // empty' \"$GITHUB_EVENT_PATH\")\"; if [ -z \"$title\" ]; then echo \"No pull request title: a merge group run.\"; exit 0; fi; number=\"$(jq -r '.pull_request.number' \"$GITHUB_EVENT_PATH\")\"; printf '%s (#%s)\\n\\nSigned-off-by: pull request title <noreply@github.com>\\n' \"$title\" \"$number\" | pnpm exec commitlint --config lib/configs/commitlint.config.ts"
                 },
                 {
                   "kind": "run",
                   "id": "dco",
                   "name": "DCO",
-                  "command": "base=\"$(jq -r '.pull_request.base.sha // .merge_group.base_sha' \"$GITHUB_EVENT_PATH\")\"; missing=0; for c in $(git rev-list --no-merges \"$base..HEAD\"); do git log -1 --format=%B \"$c\" | grep -q '^Signed-off-by: ' || { echo \"::error::$c has no Signed-off-by\"; missing=1; }; done; exit \"$missing\""
+                  "command": "base=\"$(jq -r '.pull_request.base.sha // .merge_group.base_sha' \"$GITHUB_EVENT_PATH\")\"; commits=\"$(git rev-list --no-merges \"$base..HEAD\")\"; missing=0; for c in $commits; do git log -1 --format=%B \"$c\" | grep -q '^Signed-off-by: ' || { echo \"::error::$c has no Signed-off-by\"; missing=1; }; done; exit \"$missing\""
                 },
                 {
                   "kind": "run",
