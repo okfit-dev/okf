@@ -1,0 +1,100 @@
+# Pull request checks, run by savvy-web/silk-action with an inline plan until the Savvy Web bot plans and
+# dispatches them. Only github.ref, github.sha and github.run_id are interpolated; operations read anything a
+# contributor wrote (the pull request title) from the event file, never from an expression.
+name: silk
+
+on:
+  pull_request:
+    branches: [main]
+  merge_group:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: silk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Silk checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: savvy-web/silk-action@dev
+        with:
+          plan: |
+            {
+              "$schema": "https://raw.githubusercontent.com/savvy-web/silk-action/main/schemas/1.0.0/silk-plan-1.0.0.json",
+              "id": "okfit-dev-okf-${{ github.run_id }}",
+              "checkout": {
+                "ref": "${{ github.ref }}",
+                "sha": "${{ github.sha }}",
+                "depth": 0
+              },
+              "setup": {
+                "runtimes": [
+                  {
+                    "name": "node",
+                    "version": "26.14.0"
+                  }
+                ],
+                "packageManager": {
+                  "name": "pnpm",
+                  "version": "12.29.0"
+                },
+                "install": {
+                  "mode": "frozen",
+                  "ignoreScripts": true
+                },
+                "tools": [
+                  {
+                    "kind": "biome",
+                    "source": "config"
+                  }
+                ]
+              },
+              "cache": {
+                "write": "deps",
+                "read": [
+                  "deps"
+                ]
+              },
+              "operations": [
+                {
+                  "kind": "run",
+                  "id": "commits",
+                  "name": "Conventional Commits",
+                  "command": "base=\"$(jq -r '.pull_request.base.sha // .merge_group.base_sha' \"$GITHUB_EVENT_PATH\")\"; pnpm exec commitlint --config lib/configs/commitlint.config.ts --from \"$base\" --to HEAD --verbose"
+                },
+                {
+                  "kind": "run",
+                  "id": "title",
+                  "name": "PR Title",
+                  "command": "title=\"$(jq -r '.pull_request.title // empty' \"$GITHUB_EVENT_PATH\")\"; if [ -z \"$title\" ]; then echo \"No pull request title: a merge group run.\"; exit 0; fi; printf '%s\\n\\nSigned-off-by: pull request title <noreply@github.com>\\n' \"$title\" | pnpm exec commitlint --config lib/configs/commitlint.config.ts"
+                },
+                {
+                  "kind": "run",
+                  "id": "dco",
+                  "name": "DCO",
+                  "command": "base=\"$(jq -r '.pull_request.base.sha // .merge_group.base_sha' \"$GITHUB_EVENT_PATH\")\"; missing=0; for c in $(git rev-list --no-merges \"$base..HEAD\"); do git log -1 --format=%B \"$c\" | grep -q '^Signed-off-by: ' || { echo \"::error::$c has no Signed-off-by\"; missing=1; }; done; exit \"$missing\""
+                },
+                {
+                  "kind": "run",
+                  "id": "markdown",
+                  "name": "Markdown",
+                  "command": "pnpm run lint:md && git diff --exit-code -- \"*.md\" \"*.mdx\" || { echo \"::error::markdownlint changed files: run pnpm run lint:md locally and commit the result\"; exit 1; }"
+                },
+                {
+                  "kind": "run",
+                  "id": "biome",
+                  "name": "Code Quality",
+                  "command": "biome ci --max-diagnostics=none ."
+                },
+                {
+                  "kind": "run",
+                  "id": "validate",
+                  "name": "Validate",
+                  "command": "pnpm exec okfit validate"
+                }
+              ]
+            }
