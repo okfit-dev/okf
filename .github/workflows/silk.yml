@@ -1,4 +1,4 @@
-# Pull request checks, run by savvy-web/silk-action with an inline plan until the Savvy Web bot plans and
+# Pull request checks, run by savvy-web/silk with an inline plan until the Savvy Web bot plans and
 # dispatches them. Only github.ref, github.sha and github.run_id are interpolated; operations read anything a
 # contributor wrote (the pull request title) from the event file, never from an expression.
 name: silk
@@ -21,11 +21,11 @@ jobs:
     name: Silk checks
     runs-on: ubuntu-latest
     steps:
-      - uses: savvy-web/silk-action@dev
+      - uses: savvy-web/silk@dev
         with:
           plan: |
             {
-              "$schema": "https://raw.githubusercontent.com/savvy-web/silk-action/main/schemas/1.0.0/silk-plan-1.0.0.json",
+              "$schema": "https://raw.githubusercontent.com/savvy-web/silk/main/schemas/6.0/plan.json",
               "id": "okfit-dev-okf-${{ github.run_id }}",
               "checkout": {
                 "ref": "${{ github.ref }}",
