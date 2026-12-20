@@ -1,24 +1,54 @@
-# Pull request checks, run by savvy-web/silk with an inline plan until the Savvy Web bot plans and
-# dispatches them. Only github.ref, github.sha and github.run_id are interpolated; operations read anything a
-# contributor wrote (the pull request title) from the event file, never from an expression.
+# Pull request checks, run by savvy-web/silk two ways while the Savvy Web bot takes over from the inline plan:
+#
+# - "Silk checks": an inline plan on pull_request and merge_group. It stays the required check.
+# - "Silk plan": the bot's dispatch. The bot builds a plan from the repository's recipe and dispatches this
+#   workflow on the default branch with plan-id; the action fetches that plan and reports to the bot.
+#
+# Only github.ref, github.sha, github.run_id and inputs.plan-id are interpolated; operations read anything a
+# contributor wrote (the pull request title) from the event file or the plan's SILK_* variables, never from an
+# expression.
 name: silk
+# The bot matches a dispatched run to its dispatch by this title, so a dispatched run is named by its plan id.
+run-name: ${{ inputs.plan-id || github.event.pull_request.title || github.workflow }}
 
 on:
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, edited]
   merge_group:
+  workflow_dispatch:
+    inputs:
+      plan-id:
+        description: Plan id assigned by the Savvy Web App
+        required: true
+        type: string
 
 permissions:
   contents: read
 
+# Every dispatched run has the ref of the default branch, so dispatched runs are grouped by plan id: one pull
+# request's dispatch never cancels another's.
 concurrency:
-  group: silk-${{ github.ref }}
+  group: silk-${{ inputs.plan-id || github.ref }}
   cancel-in-progress: true
 
 jobs:
+  plan:
+    name: Silk plan
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: savvy-web/silk@dev
+        with:
+          plan-id: ${{ inputs.plan-id }}
+          api-url: https://staging-api.savvyweb.systems/v1/silk
+
   checks:
     name: Silk checks
+    if: github.event_name != 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: savvy-web/silk@dev
