@@ -21,7 +21,7 @@ jobs:
     name: Silk checks
     runs-on: ubuntu-latest
     steps:
-      - uses: savvy-web/silk@dev
+      - uses: savvy-web/silk@v6
         with:
           plan: |
             {
