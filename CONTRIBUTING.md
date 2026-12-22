@@ -12,3 +12,5 @@ Thank you for your interest in contributing.
 
 By contributing you agree that your contributions are licensed under the [MIT License](LICENSE)
 and that you follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+This line tests the merge queue and is never merged.
