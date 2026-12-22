@@ -1,21 +1,14 @@
-# Pull request checks, run by savvy-web/silk two ways while the Savvy Web bot takes over from the inline plan:
+# Pull request checks, planned and reported by the Savvy Web bot. The bot builds a plan from the repository's recipe
+# and dispatches this workflow on the default branch with plan-id; savvy-web/silk fetches that plan, runs it and reports
+# each operation back to the bot, which posts the checks. Savvy Web, the bot's summary check, is the required one.
 #
-# - "Silk checks": an inline plan on pull_request and merge_group. It stays the required check.
-# - "Silk plan": the bot's dispatch. The bot builds a plan from the repository's recipe and dispatches this
-#   workflow on the default branch with plan-id; the action fetches that plan and reports to the bot.
-#
-# Only github.ref, github.sha, github.run_id and inputs.plan-id are interpolated; operations read anything a
-# contributor wrote (the pull request title) from the event file or the plan's SILK_* variables, never from an
-# expression.
+# Only inputs.plan-id is interpolated; operations read anything a contributor wrote (the pull request title) from the
+# plan's SILK_* variables, never from an expression.
 name: silk
 # The bot matches a dispatched run to its dispatch by this title, so a dispatched run is named by its plan id.
-run-name: ${{ inputs.plan-id || github.event.pull_request.title || github.workflow }}
+run-name: ${{ inputs.plan-id }}
 
 on:
-  pull_request:
-    branches: [main]
-    types: [opened, synchronize, reopened, edited]
-  merge_group:
   workflow_dispatch:
     inputs:
       plan-id:
@@ -26,16 +19,15 @@ on:
 permissions:
   contents: read
 
-# Every dispatched run has the ref of the default branch, so dispatched runs are grouped by plan id: one pull
-# request's dispatch never cancels another's.
+# Every dispatched run has the ref of the default branch, so runs are grouped by plan id: one pull request's dispatch
+# never cancels another's.
 concurrency:
-  group: silk-${{ inputs.plan-id || github.ref }}
+  group: silk-${{ inputs.plan-id }}
   cancel-in-progress: true
 
 jobs:
   plan:
     name: Silk plan
-    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -45,87 +37,3 @@ jobs:
         with:
           plan-id: ${{ inputs.plan-id }}
           api-url: https://staging-api.savvyweb.systems/v1/silk
-
-  checks:
-    name: Silk checks
-    if: github.event_name != 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: savvy-web/silk@dev
-        with:
-          plan: |
-            {
-              "$schema": "https://raw.githubusercontent.com/savvy-web/silk/main/schemas/6.0/plan.json",
-              "id": "okfit-dev-okf-${{ github.run_id }}",
-              "checkout": {
-                "ref": "${{ github.ref }}",
-                "sha": "${{ github.sha }}",
-                "depth": 0
-              },
-              "setup": {
-                "runtimes": [
-                  {
-                    "name": "node",
-                    "version": "26.14.0"
-                  }
-                ],
-                "packageManager": {
-                  "name": "pnpm",
-                  "version": "12.29.0"
-                },
-                "install": {
-                  "mode": "frozen",
-                  "ignoreScripts": true
-                },
-                "tools": [
-                  {
-                    "kind": "biome",
-                    "source": "config"
-                  }
-                ]
-              },
-              "cache": {
-                "write": "deps",
-                "read": [
-                  "deps"
-                ]
-              },
-              "operations": [
-                {
-                  "kind": "run",
-                  "id": "commits",
-                  "name": "Conventional Commits",
-                  "command": "if jq -e '.merge_group' \"$GITHUB_EVENT_PATH\" >/dev/null; then echo \"Merge group: the queue builds its squash commit from the pull request title and commits, which the pull request run checked.\"; exit 0; fi; base=\"$(jq -r '.pull_request.base.sha // .merge_group.base_sha' \"$GITHUB_EVENT_PATH\")\"; pnpm exec commitlint --config lib/configs/commitlint.config.ts --from \"$base\" --to HEAD --verbose"
-                },
-                {
-                  "kind": "run",
-                  "id": "title",
-                  "name": "PR Title",
-                  "command": "title=\"$(jq -r '.pull_request.title // empty' \"$GITHUB_EVENT_PATH\")\"; if [ -z \"$title\" ]; then echo \"No pull request title: a merge group run.\"; exit 0; fi; number=\"$(jq -r '.pull_request.number' \"$GITHUB_EVENT_PATH\")\"; printf '%s (#%s)\\n\\nSigned-off-by: pull request title <noreply@github.com>\\n' \"$title\" \"$number\" | pnpm exec commitlint --config lib/configs/commitlint.config.ts"
-                },
-                {
-                  "kind": "run",
-                  "id": "dco",
-                  "name": "DCO",
-                  "command": "base=\"$(jq -r '.pull_request.base.sha // .merge_group.base_sha' \"$GITHUB_EVENT_PATH\")\"; commits=\"$(git rev-list --no-merges \"$base..HEAD\")\"; missing=0; for c in $commits; do git log -1 --format=%B \"$c\" | grep -q '^Signed-off-by: ' || { echo \"::error::$c has no Signed-off-by\"; missing=1; }; done; exit \"$missing\""
-                },
-                {
-                  "kind": "run",
-                  "id": "markdown",
-                  "name": "Markdown",
-                  "command": "pnpm run lint:md && git diff --exit-code -- \"*.md\" \"*.mdx\" || { echo \"::error::markdownlint changed files: run pnpm run lint:md locally and commit the result\"; exit 1; }"
-                },
-                {
-                  "kind": "run",
-                  "id": "biome",
-                  "name": "Code Quality",
-                  "command": "biome ci --max-diagnostics=none ."
-                },
-                {
-                  "kind": "run",
-                  "id": "validate",
-                  "name": "Validate",
-                  "command": "pnpm exec okfit validate"
-                }
-              ]
-            }
