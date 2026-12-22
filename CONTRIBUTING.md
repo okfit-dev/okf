@@ -2,7 +2,8 @@
 
 Thank you for your interest in contributing.
 
-- Open a pull request against `main`. The Savvy Web bot checks every pull request through
+- Open a pull request against `main` from a branch of this repository. The Savvy Web bot does not
+  check pull requests from forks, so they cannot merge. It checks the others through
   [`silk.yml`](.github/workflows/silk.yml): conventional commits, the pull request
   title, the DCO sign-off, markdown lint, Biome and `okfit validate`. `Savvy Web` is the
   required check.
