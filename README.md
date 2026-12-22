@@ -12,7 +12,7 @@ pnpm exec okfit validate
 ```
 
 Pull requests are checked by [`silk.yml`](.github/workflows/silk.yml), which runs
-[savvy-web/silk-action](https://github.com/savvy-web/silk-action) with an inline plan. Commits are
+[savvy-web/silk](https://github.com/savvy-web/silk) with an inline plan. Commits are
 conventional and signed off ([DCO](DCO)). See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 The `Silk checks` job is a required status check on `main`, so a pull request merges only when it
