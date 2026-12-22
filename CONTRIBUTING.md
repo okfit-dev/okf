@@ -2,9 +2,10 @@
 
 Thank you for your interest in contributing.
 
-- Open a pull request against `main`. Every pull request is checked by
+- Open a pull request against `main`. The Savvy Web bot checks every pull request through
   [`silk.yml`](.github/workflows/silk.yml): conventional commits, the pull request
-  title, the DCO sign-off, markdown lint and Biome, plus this repository's own checks.
+  title, the DCO sign-off, markdown lint, Biome and `okfit validate`. `Savvy Web` is the
+  required check.
 - Write commit messages as [Conventional Commits](https://www.conventionalcommits.org/).
   The `commit-msg` hook checks them locally.
 - Sign off every commit (`git commit -s`) to certify the [Developer Certificate of Origin](DCO).
