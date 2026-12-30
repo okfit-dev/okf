@@ -1,7 +1,7 @@
 import type { PluginDefinition, StyleRule } from "@okfit/sdk";
 
 // How the bundle `tooling` writes, over the plain-language rules okfit ships: its own terms, one spelling for each word, and
-// American English. `bundles/tooling/okfit.toml` declares it as the plugin `house` and selects its style `docs`. Look a rule up with
+// American English. `tooling/okfit.toml` declares it as the plugin `house` and selects its style `docs`. Look a rule up with
 // `okfit style <rule>` or `okfit style --word <word>`, and run the examples with `okfit style --check`.
 // It imports types only, so it runs in every repository that mounts this one, with nothing to install.
 

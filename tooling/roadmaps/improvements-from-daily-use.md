@@ -9,10 +9,10 @@ tags:
   - docs
 generated:
   by: okfit/claude-code
-  at: 2026-12-30T21:20:38Z
+  at: 2026-12-30T22:57:08Z
 x-okfit-integrity:
   generated:
-    body: 55ebbf748adaddea
+    body: b7d1d4347255c624
 ---
 
 # What daily use of the shared bundles shows we could improve
@@ -48,7 +48,6 @@ Add an entry when a page fits no type well, when two types fit equally, or when 
   ```
 
 - **`okfit bundles settle` names the check that sums up the others.** A pull request failed on `Markdown`, and settle named only the required check, `Savvy Web`. It could name each failed check, with a link to its log.
-- **`okfit init --add-bundle` adds a bundle only at the root of the repository.** Here the bundles are in `bundles/`, so that other folders at the root are plainly not bundles. The command says to create the folder by hand.
 - **`okfit bundles settle` keeps a backup file after the change has merged.** It says that the file may hold edits that are not in the checkout, also when all of them are.
 - **No setting says which bundle a project means when none is named.** In a project that mounts several bundles and has none of its own, each command and tool call needs the name. A key such as `default` in `[bundle_set]` could give it, but it assumes that one bundle is the main one, which is only one of many shapes. A few lines in the project's `CLAUDE.md` do the job for now.
 - **A named reference cannot be a glob.** The page for the package READMEs names the folder `okfit:packages`, because it cannot name `packages/*/README.md`.
