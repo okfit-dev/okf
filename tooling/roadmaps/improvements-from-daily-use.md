@@ -34,3 +34,11 @@ Add an entry when a page fits no type well, when two types fit equally, or when 
 - **`okfit bundles settle` leaves the deleted branch's name in the checkout,** as `origin/okf/<topic>`.
 - **Moving a bundle to another repository is work by hand.** Each path to code becomes a named reference, and that change alone voids the human verification of the page.
 - **Nothing ties a page change to the code change it describes** when the two merge in different repositories.
+- **A clash in the merge queue shows late.** GitHub had marked the second of two clashing changes as unmergeable, while `okfit bundles settle --check` still said that it was in the merge queue. It reported the clash after the first one merged.
+- **`okfit bundles submit` does not run the linters of the shared repository.** It runs okfit's own checks. A mistake that only the shared repository's Markdown linter finds shows as a failed check of the pull request:
+
+  ```text
+  error MD040/fenced-code-language Fenced code blocks should have a language specified
+  ```
+
+- **`okfit bundles settle` names the check that sums up the others.** A pull request failed on `Markdown`, and settle named only the required check, `Savvy Web`. It could name each failed check, with a link to its log.
