@@ -1,6 +1,6 @@
 autoInstallPeers: true
 configDependencies:
-  "@okfit/pnpm-plugin-okfit": 0.1.16
+  "@okfit/pnpm-plugin-okfit": 0.1.20
   "@savvy-web/pnpm-plugin-silk": 6.3.0
 minimumReleaseAgeExclude:
   - "@okfit/pnpm-plugin-okfit"
