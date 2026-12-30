@@ -1,7 +1,9 @@
 # CLAUDE.md
 
-okfit-dev's knowledge repository: one OKF bundle per top-level directory (`okfit/` today), discovered by the root `okfit.toml`.
+okfit-dev's knowledge repository: one OKF bundle per top-level directory, each for one domain, discovered by the root `okfit.toml`.
 
+- `tooling/` is the okfit monorepo, `website/` is okfit.dev and `marketplace/` is `okfit-dev/skills`. A page goes in the bundle of the repository whose work would make it wrong. What affects several repositories goes in `tooling/`.
+- What the types or okfit could do better goes in `tooling/roadmaps/improvements-from-daily-use.md`, with the page that showed it.
 - Each bundle starts at its own `index.md`; validate them all with `pnpm exec okfit validate`. Main merges through the merge queue.
 - The Savvy Web bot plans the checks and dispatches `.github/workflows/silk.yml`, which runs `savvy-web/silk@dev`
   (unreleased). The plan comes from the bot's recipe, not from this repository.
