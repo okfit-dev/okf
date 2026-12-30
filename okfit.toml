@@ -3,10 +3,11 @@
 [bundle_set]
 discover = ["*/okfit.toml"]
 
-# How to contribute to this knowledge repository. Uncomment to set a policy.
-# [contribute]
-# flow = "pull-request"
-# branch = "okf/{topic}"
-# merge = "auto-squash"
-# signed = true
-# needs_approval = [".github/**", "**/okfit.toml"]
+# How `okfit bundles submit` sends a change here: a signed commit on a branch of its own, and a pull request that the
+# merge queue lands when its checks pass. A change to the paths in needs_approval also waits for a review.
+[contribute]
+flow = "pull-request"
+branch = "okf/{topic}"
+merge = "auto-squash"
+signed = true
+needs_approval = [".github/**", "**/okfit.toml"]
