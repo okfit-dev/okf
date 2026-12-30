@@ -6,7 +6,7 @@ description: What this project is, how it is built, and why it is built that way
 
 # Project
 
-* [okfit](project.md) - What this project is, its boundaries, and its non-goals.
+* [okfit shared knowledge](project.md) - Knowledge that spans okfit's repositories, kept as one OKF bundle that each repository can mount.
 
 # Subdirectories
 

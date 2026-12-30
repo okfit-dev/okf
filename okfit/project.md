@@ -9,15 +9,14 @@ status: draft
 
 ## Purpose
 
-This bundle holds what is true across okfit's repositories rather than inside one of them: decisions and
-conventions that the okfit monorepo, the website, the skills marketplace, the action and the integration worlds
-all follow. A repository mounts it read-only through its okfit config.
+This repository holds the knowledge of okfit's repositories in one place: the okfit monorepo, the website, the skills marketplace, the action and the integration worlds. Each repository mounts the bundles it needs through its okfit config, and sends its page changes back with `okfit bundles submit`.
 
 ## Boundaries
 
-It owns cross-repository knowledge. Each repository keeps its own bundle for what is local to it, and moves a
-concept here only when a second repository depends on it.
+Each bundle is one folder at the top level, with its own `okfit.toml`. This one, `okfit`, will hold the pages of the okfit monorepo. The others get a folder beside it.
+
+The bundles move here one at a time. Until a repository's bundle has moved, the `okf/` folder in that repository is the one to read and change.
 
 ## Non-goals
 
-No code, and no copy of a concept that belongs to one repository.
+No code. A page that describes code names it with a reference to the repository that holds it, and does not copy it.
