@@ -7,10 +7,10 @@ resource: okfit:packages/mcp
 x-okfit-kind: package
 generated:
   by: okfit/claude-code
-  at: 2026-12-30T18:44:08Z
+  at: 2026-12-30T21:20:38Z
 x-okfit-integrity:
   generated:
-    body: 11e23ce40ac76c5e
+    body: 43edf9fce4c9a589
   verified:
     by: human:spencer
     at: 2026-12-30T19:44:47Z
@@ -43,7 +43,7 @@ verified:
 `@okfit/mcp` is the `okfit-mcp` bin. It implements MCP tools over
 `@okfit/core` and the engine's bundle set: `list_bundles`, `list_concepts`, `get_concept`, `concept_neighbors`,
 `stale_report`, `validate_bundle`, `lint_text`, `describe_vocabulary` and the write tools `apply_migration_fixes`, `apply_lint_fixes` and `apply_generated_stamps` — see
-`okf/interfaces/okfit-mcp.md` for the exact contract. It gives agents
+`interfaces/okfit-mcp.md` for the exact contract. It gives agents
 structured access to an OKF bundle (`packages/mcp/README.md:3`). `describe_vocabulary` also returns the
 resolved profile's `docs_presets`, the `checks` that profile runs with their status and the
 `config_states` of the config files it read, computed from the registry and the config with no engine. For the
@@ -114,7 +114,7 @@ The server implements MCP over stdio, on `@effected/mcp-kit`'s
 `McpStdio`/`McpToolkit` (themselves built on `effect/ai/McpServer`):
 nine read-only tools, three write tools and the concept resources of the project's own bundle; the resources read
 confined to the bundle at the moment of reading (core's `readConfinedString`: open, resolve, compare identity); see
-`okf/interfaces/okfit-mcp.md`. `list_concepts`, `get_concept` and
+`interfaces/okfit-mcp.md`. `list_concepts`, `get_concept` and
 `concept_neighbors` delegate to [Engine](engine.md)'s `ConceptQuery`; the
 wire contract is unchanged.
 
@@ -168,7 +168,7 @@ unknown argument with one `InvalidParams` naming every unknown key at
 every depth; `McpStdio.layer` answers a non-JSON stdin line with a
 JSON-RPC `-32700` and valid JSON that is not a JSON-RPC message with
 `-32600`, in both cases without dropping the connection. See
-`okf/interfaces/okfit-mcp.md` for the tool and resource contract this
+`interfaces/okfit-mcp.md` for the tool and resource contract this
 holds for.
 
 Telemetry: the `okfit-mcp` bin's OTLP export follows [Telemetry export at the three entry points](../interfaces/telemetry.md).

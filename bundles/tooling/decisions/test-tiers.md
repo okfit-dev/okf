@@ -37,7 +37,7 @@ sources:
     title: "ci: run CLI e2e tests in their own job against a built CLI instead of tsx spawns"
 generated:
   by: okfit/claude-code
-  at: 2026-12-27T14:42:28Z
+  at: 2026-12-30T21:20:38Z
 verified:
   - by: human:spencer
     at: 2026-12-10T03:07:45Z
@@ -57,7 +57,7 @@ verified:
     at: 2026-12-27T15:41:36Z
 x-okfit-integrity:
   generated:
-    body: be76a178400c3cd8
+    body: d741cab3b1e59be2
   verified:
     by: human:spencer
     at: 2026-12-27T15:41:36Z
@@ -85,8 +85,8 @@ timed out on a CI runner that shared its cores with the suite.[^issue-640]
 tier follows from its name (`*.e2e.test.{ts,tsx}` is an e2e file) and from
 three lists in `lib/scripts/test-tiers.ts`: `RELEASE_ONLY_TESTS`, the three
 `packed-install.e2e.test.ts` files; `DEPTH_AWARE_TESTS`, the files whose sample
-and full runs differ; and `OKF_TESTS`, the files that read this repository's
-own `okf/` bundle.[^test-tiers]
+and full runs differ; and `OKF_TESTS`, the files that read these pages,
+which the repository mounts.[^test-tiers]
 
 - unset: every file, at full depth, after a whole-workspace build.
 - `fast`: every file but the e2e, release-only and okf files, at sample depth.
@@ -104,21 +104,22 @@ included, throws, so a workflow expression that expands to nothing cannot
 run a whole suite in a job meant for one tier.[^test-tiers]
 `packages/plugin/__test__/testTiers.test.ts` pins the rules.
 
-**The bundle's readers are a tier of their own.** A test that reads this
-repository's own `okf/` goes in a file of its own, named in `OKF_TESTS`, so
-that every check of the bundle runs as one CI lane and the other lanes run
-without `okf/`. A reader left in another tier fails there, or passes without
-having looked. `pnpm ci:okf` is that lane's script: it runs
-`okf:check`, then builds and runs the `okf` tier whether or not the check
+**The bundle's readers are a tier of their own.** A test that reads these
+pages goes in a file of its own, named in `OKF_TESTS`, so that one CI lane mounts
+them and the other lanes run without them. A reader left in another tier fails
+there, or passes without having looked. `pnpm ci:okf` is that lane's script: it runs
+`okf:check`, which mounts the pages, then builds and runs the `okf` tier whether or not the check
 passed, then runs `test:bats:okf` when the tier passed, and fails when any of
 the three fails. `pnpm test:okf` runs the tier alone. Nothing scans for a new
-reader, so the list is kept by hand: running the `fast` and `e2e` tiers with
-`okf/` removed and comparing the test counts is what finds one.[^test-tiers]
+reader, so the list is kept by hand: running the `fast` and `e2e` tiers
+without `bundles/shared` and comparing the test counts is what finds one.[^test-tiers]
 
 The tier holds Vitest files only. The one BATS case that reads the bundle, in
 `plugin/__test__/session-start-orientation.bats`, is tagged `okf`: `test:bats`
 leaves it out and `test:bats:okf` runs it. It fails, and does not skip, when the
 bundle or the okfit CLI is missing, so it cannot pass without having looked.
+
+**The lane judges okfit and reports the pages.** What okfit finds in a page is an annotation and never a failure, because `okfit-dev/okf` checks its own pages. A problem there must not hold up a change to the code. The lane fails when the pages cannot be mounted, when okfit gives no report of them, or when a test fails.
 
 **The e2e and okf tiers run apart from the fast tier, and the release tier
 apart from all three.** The Savvy Web bot plans a pull request's checks from the recipe
@@ -127,18 +128,14 @@ lane. The lanes run side by side, so they cost the slowest and not their sum:
 `Quality` (Conventional Commits, PR Title, DCO, Markdown, Code Quality),
 `Build` (`ci:build`), `Shell Tests` (`test:bats`, with no build before it),
 `Test` 1 to 3 (`ci:test --shard=i/3`), `E2E` 1 to 3
-(`ci:test:e2e --shard=i/3`) and the OKF lane (`ci:okf`), the one lane that runs
-okfit's checks of `okf/`. The shard counts are recipe settings the bot holds,
+(`ci:test:e2e --shard=i/3`) and the OKF lane (`ci:okf`), the one lane that mounts
+these pages. The shard counts are recipe settings the bot holds,
 not this repository. The bot reports one summary check, `Savvy Web`, and also
 runs the recipe on each push to `main`; those runs fill the shared Turbo cache.
 The `Build` lane type-checks
 every package, test files included, and builds it, which the tiers do not do
 because `fast` builds only the engine and `e2e` only the bins and their
 closure.[^bot-lanes]
-
-The recipe takes `okf/` out of the checkout of every lane but `Quality` and the
-OKF lane (`ignore: ["okf/**"]`), and a push that changes only `okf/` lets the
-other lanes keep their earlier pass.
 
 **Shards are balanced by measured time.** Vitest's own `--shard` splits the
 files into equal counts by a hash of their path, and a few dozen files take most
@@ -222,7 +219,7 @@ TypeScript driver.[^built-siblings]
 - A file that only a release should run, or whose depth changes what it checks, is
   added to `RELEASE_ONLY_TESTS` or `DEPTH_AWARE_TESTS` in
   `lib/scripts/test-tiers.ts`.
-- A test that reads this repository's own `okf/` goes in a file of its own,
+- A test that reads these pages goes in a file of its own,
   added to `OKF_TESTS` in the same script. A BATS case that does is tagged
   `okf`; `test:bats:okf` searches every BATS file under `plugin/__test__/` for
   the tag.

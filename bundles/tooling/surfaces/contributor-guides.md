@@ -9,12 +9,12 @@ resource: okfit:docs
 x-okfit-links-to: readme-root.md
 generated:
   by: okfit/claude-code
-  at: 2026-10-03T00:23:03Z
+  at: 2026-12-30T21:20:38Z
 tags:
   - docs
 x-okfit-integrity:
   generated:
-    body: 097d873032e7ab2c
+    body: 72e9a60f30a8ca1d
 ---
 
 # Contributor guides
@@ -29,7 +29,7 @@ Name every page `{NN}-{slug}.md`: a two-digit zero-padded number and a kebab-cas
 
 ## Other surfaces
 
-Install and usage for people who consume the packages belong in each package README and on the documentation site. Design rationale belongs in the `okf/` bundle; link to it instead of restating it. Anything under `docs/superpowers/` is private planning material and is never a guide.
+Install and usage for people who consume the packages belong in each package README and on the documentation site. Design rationale belongs in this bundle; link to it instead of restating it. Anything under `docs/superpowers/` is private planning material and is never a guide.
 
 ## Prose rules
 

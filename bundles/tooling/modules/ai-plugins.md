@@ -9,10 +9,10 @@ tags:
   - architecture
 generated:
   by: okfit/claude-code
-  at: 2026-12-30T18:44:08Z
+  at: 2026-12-30T21:20:38Z
 x-okfit-integrity:
   generated:
-    body: c7c6bbafb114a36f
+    body: 9c0ecea9f07a2a7c
   verified:
     by: human:spencer
     at: 2026-12-30T19:44:47Z
@@ -71,7 +71,7 @@ preloads the seven `okf-*` skills; `okf-publisher` writes the published pages
 outside `okf/` (READMEs, `docs/`) from Surface and Publication concepts,
 preloads the five `docs-*` skills, and touches the bundle only through
 `okfit sync --publication` (`plugin/CLAUDE.md:20-42`; the skills table at
-`plugin/README.md:41-58`). `okf-config` lists the lint key `generated_at_future` and says a malformed config reports every bad key at once, and `okf-authoring` says a `generated.at` more than five minutes ahead is that lint and that `okfit sync` skips the re-stamp when it would make a verification count. `okf-authoring` also has an agent choose the bundle for a new concept and say which, and read a type's required sections from the `shape` that `okfit context` and `describe_vocabulary` report; `okf-context` carries the [router rule](../conventions/router-links.md). Skill and agent bodies name tools and agents with
+`plugin/README.md:41-58`). `okf-config` lists the lint key `generated_at_future` and says a malformed config reports every bad key at once, and `okf-authoring` says a `generated.at` more than five minutes ahead is that lint and that `okfit sync` skips the re-stamp when it would make a verification count. `okf-authoring` also has an agent choose the bundle for a new concept and say which, and read a type's required sections from the `shape` that `okfit context` and `describe_vocabulary` report; `okf-context` carries the [router rule](../conventions/router-links.md), and says how a router tells agents what goes where, whatever the shape of the bundle set. Skill and agent bodies name tools and agents with
 `{{tool ...}}` and `{{agent ...}}` tokens that render per host
 (`plugin/CLAUDE.md:78-86`). Four hooks
 (`hooks/session-start/orientation.sh`, `hooks/post-tool-use/validate.sh`,
@@ -83,7 +83,7 @@ inside their own scripts, through `runCli` in `plugin/src/guard/cache.ts`.
 The BATS suite lives
 in `plugin/__test__/` (`pnpm test:bats`) and runs the built scripts under
 `builds/<target>/` once per host (`plugin/README.md:14-40`). One case, tagged
-`okf`, reads this repository's own `okf/` and runs only under `pnpm
+`okf`, reads this repository's own mounted pages and runs only under `pnpm
 test:bats:okf`, part of `ci:okf` (see [Tests run in
 tiers](../decisions/test-tiers.md)).
 
@@ -203,7 +203,7 @@ consuming repository's own `node_modules/.bin/okfit-mcp` and falls back to `npx
 into `mcp.json` for Copilot. The twelve tools it exposes are nine read tools and the write tools `apply_migration_fixes`, `apply_lint_fixes` and `apply_generated_stamps`. The nine read tools are named
 explicitly in `agents/okf-docs.md`'s `tools:` block and reach an agent as
 `mcp__plugin_okfit_mcp__<tool>` on Claude Code and `mcp/<tool>` on Copilot
-(`plugin/CLAUDE.md:88-97`; see `okf/interfaces/okfit-mcp.md`). Copilot gives
+(`plugin/CLAUDE.md:88-97`; see `interfaces/okfit-mcp.md`). Copilot gives
 an MCP server no project directory, so the launchers export
 `OKFIT_PROJECT_DIR` only when one is reported; on Copilot `okfit-mcp` falls
 back to its working directory (the plugin root) and the launcher goes

@@ -5,13 +5,13 @@ description: Every package's tests sit under __test__/; nothing under src/ is a 
 status: stable
 generated:
   by: okfit/claude-code
-  at: 2026-12-30T01:26:44Z
+  at: 2026-12-30T21:20:38Z
 tags:
   - testing
 stale_after: "2027-03-23T00:00:00Z"
 x-okfit-integrity:
   generated:
-    body: d5adb8dd9c58879b
+    body: 82acda7554e7cd9b
 ---
 
 # Tests live in __test__/, never in src/
@@ -37,14 +37,8 @@ run in tiers](../decisions/test-tiers.md)):
 - A file that only a release should run, or whose depth changes what it checks,
   is added to `RELEASE_ONLY_TESTS` or `DEPTH_AWARE_TESTS` in
   `lib/scripts/test-tiers.ts`.
-- A test that reads this repository's own `okf/` goes in a file of its own,
-  added to `OKF_TESTS` in `lib/scripts/test-tiers.ts`: it belongs to the `okf`
-  tier. The bot's recipe for this repository has `ignore: ["okf/**"]`, so the
-  Build, Shell Tests, Test and E2E lanes have no `okf/` Markdown in their
-  checkout, while the Quality and OKF lanes see every file. A reader left in
-  another tier fails there or, if it skips on a missing file, passes for want of
-  input. Nothing scans for a reader that is not listed. A BATS case that reads
-  the bundle is tagged `okf` instead, and `test:bats:okf` runs it.
+- A test that reads these pages, which the okfit repository mounts, goes in a file of its own, added to `OKF_TESTS` in `lib/scripts/test-tiers.ts`: it belongs to the `okf` tier. Only the OKF lane mounts the pages, so a reader left in another tier fails there or, if it skips on a missing file, passes for want of input. Nothing scans for a reader that is not listed. A BATS case that reads the pages is tagged `okf` instead, and `test:bats:okf` runs it.
+- Such a test checks okfit, not the pages. A change to a page must not fail it, because `okfit-dev/okf` checks its own pages.
 
 ## Why
 

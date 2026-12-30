@@ -73,7 +73,16 @@ const american = (
 				say: `use the American spelling, as in "${word}"`,
 			},
 		],
-		examples: [...Object.values(forms), sentence].map((bad) => ({ bad, good: bad.replaceAll(british, plain) })),
+		examples: [
+			...[...Object.values(forms), sentence].map((bad) => ({ bad, good: bad.replaceAll(british, plain) })),
+			// The British spelling stays in a path, a URL and a package name, which are not ours to spell.
+			...Object.keys(forms)
+				.slice(0, 1)
+				.map((bad) => ({
+					bad: `Write ${bad} as in src/${bad}-map.ts, https://example.com/${bad}-guide and @x/${bad}-tools.`,
+					good: `Write ${bad.replaceAll(british, plain)} as in src/${bad}-map.ts, https://example.com/${bad}-guide and @x/${bad}-tools.`,
+				})),
+		],
 		...entry,
 	});
 };
@@ -93,6 +102,10 @@ const spelling = {
 			{ bad: "The title is in the front matter.", good: "The title is in the frontmatter." },
 			{ bad: "Read the front matter's first key.", good: "Read the first key of the frontmatter." },
 			{ bad: "Add a front-matter key.", good: "Add a frontmatter key." },
+			{
+				bad: "Front Matter CMS reads the front matter’s first key.",
+				good: "Front Matter CMS reads the first key of the frontmatter.",
+			},
 		],
 	}),
 	allowlist: preferred("allowlist", {
@@ -116,6 +129,10 @@ const spelling = {
 			{ bad: "Only an allow-listed host may connect.", good: "Only an allowed host may connect." },
 			{ bad: "Avoid whitelisting a whole network.", good: "Avoid allowing a whole network." },
 			{ bad: "Use a whitelist-based check.", good: "Use a check with an allowlist." },
+			{
+				bad: "See whitelist-based.md for the whitelist’s entries.",
+				good: "See whitelist-based.md for the entries of the allowlist.",
+			},
 		],
 	}),
 	denylist: preferred("denylist", {
@@ -137,6 +154,10 @@ const spelling = {
 			{ bad: "A blacklisted address gets no answer.", good: "A refused address gets no answer." },
 			{ bad: "Try deny-listing the address.", good: "Try refusing the address." },
 			{ bad: "The blacklist's last entry is old.", good: "The last entry of the denylist is old." },
+			{
+				bad: "See blacklist-based.md for a blacklist-based check.",
+				good: "See blacklist-based.md for a check with a denylist.",
+			},
 		],
 	}),
 	"file-name": preferred("file name", {
@@ -152,6 +173,14 @@ const spelling = {
 			{ bad: "The filename must end in `.md`.", good: "The file name must end in `.md`." },
 			{ bad: "Two filenames differ in one letter.", good: "Two file names differ in one letter." },
 			{ bad: "Check the filename's ending.", good: "Check the ending of the file name." },
+			{
+				bad: "Pass --filename-only to print a filename-based key.",
+				good: "Pass --filename-only to print a key from the file name.",
+			},
+			{
+				bad: "The filename’s rules are in src/a-filename-parser.ts.",
+				good: "The rules for the file name are in src/a-filename-parser.ts.",
+			},
 		],
 	}),
 	filesystem: preferred("filesystem", {
@@ -171,6 +200,11 @@ const spelling = {
 			{ bad: "Some file systems ignore letter case.", good: "Some filesystems ignore letter case." },
 			{ bad: "A file-system error stops the run.", good: "A filesystem error stops the run." },
 			{ bad: "It compares two file-systems.", good: "It compares two filesystems." },
+			{
+				bad: "The File System Access API hides the file system’s limit.",
+				good: "The File System Access API hides the limit of the filesystem.",
+			},
+			{ bad: "The Network File System is a file system.", good: "The Network File System is a filesystem." },
 		],
 	}),
 	lowercase: preferred("lowercase", {
@@ -462,6 +496,15 @@ const words = {
 			{ bad: "Clone the repo.", good: "Clone the repository." },
 			{ bad: "Three repos use it.", good: "Three repositories use it." },
 			{ bad: "See the repo's license.", good: "See the license of the repository." },
+			{
+				bad: "Clone the repo to ~/repos or work/repo, and pass repo=okfit.",
+				good: "Clone the repository to ~/repos or work/repo, and pass repo=okfit.",
+			},
+			{
+				bad: "An in-repo link names the repo as repo:okfit, repo@main or repo#task.",
+				good: "An in-repo link names the repository as repo:okfit, repo@main or repo#task.",
+			},
+			{ bad: "Never write in .repos/effect of the repo.", good: "Never write in .repos/effect of the repository." },
 		],
 	}),
 	"pull-request": preferred("pull request", {
@@ -479,6 +522,8 @@ const words = {
 			{ bad: "Open a PR for the fix.", good: "Open a pull request for the fix." },
 			{ bad: "Two PRs are open.", good: "Two pull requests are open." },
 			{ bad: "Read the PR's description.", good: "Read the description of the pull request." },
+			{ bad: "The check PR Title runs on every PR.", good: "The check PR Title runs on every pull request." },
+			{ bad: "Wait for every PR CI runs on.", good: "Wait for every pull request that CI runs on." },
 		],
 	}),
 	"symbolic-link": preferred("symbolic link", {
@@ -493,6 +538,14 @@ const words = {
 			{ bad: "The path is a symlink.", good: "The path is a symbolic link." },
 			{ bad: "The symlink's target is missing.", good: "The target of the symbolic link is missing." },
 			{ bad: "It follows no symlinks.", good: "It follows no symbolic links." },
+			{
+				bad: "A symlink-based layout is in src/symlink-based/run.ts.",
+				good: "A layout with symbolic links is in src/symlink-based/run.ts.",
+			},
+			{
+				bad: "A symlinked file and the symlink’s target differ.",
+				good: "A symlinked file and the target of the symbolic link differ.",
+			},
 		],
 	}),
 	omit: preferred("omit", {
@@ -516,6 +569,10 @@ const words = {
 			{ bad: "The table leaves out empty rows.", good: "The table omits empty rows." },
 			{ bad: "Consider leaving out the prefix.", good: "Consider omitting the prefix." },
 			{ bad: "Private files are left out.", good: "Private files are omitted." },
+			{
+				bad: "The copy was left out of date, and a row is left out.",
+				good: "The copy was left out of date, and a row is omitted.",
+			},
 		],
 	}),
 	decide: preferred("decide", {

@@ -8,7 +8,7 @@ tags:
   - deps
 generated:
   by: okfit/claude-code
-  at: 2026-12-30T20:50:41Z
+  at: 2026-12-30T21:20:38Z
 sources:
   - id: main-ts
     resource: okfit:packages/cli/src/main.ts
@@ -45,7 +45,7 @@ verified:
     at: 2026-12-30T19:44:47Z
 x-okfit-integrity:
   generated:
-    body: 63958542305c2465
+    body: f1114b4463ebb263
   verified:
     by: human:spencer
     at: 2026-12-30T19:44:47Z
@@ -200,7 +200,7 @@ duplication in place.
   core's own `registerToolkit` unchanged underneath and adds the
   unknown-key pre-check above; the protocol list and its ordering rules
   that Decision states are otherwise unaffected.
-- `okf/conventions/cli-process-reads.md`'s allowlist is
+- `conventions/cli-process-reads.md`'s allowlist is
   narrower: `internal/tty.ts` no longer exists, so the CLI's own
   `process`-read surface is `bin.ts`, `main.ts`, `commands/*.ts`, and
   `internal/exit.ts`; color is now the kit's own ambient-`ConfigProvider`

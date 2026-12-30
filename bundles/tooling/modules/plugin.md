@@ -7,10 +7,10 @@ resource: okfit:packages/plugin
 x-okfit-kind: package
 generated:
   by: okfit/claude-code
-  at: 2026-12-30T18:44:08Z
+  at: 2026-12-30T21:20:38Z
 x-okfit-integrity:
   generated:
-    body: 09fb06c533094935
+    body: c364c03c074effe0
 ---
 
 # Plugin
@@ -25,7 +25,7 @@ and `okfit-lsp` from the consuming repository's install of this package
 (`packages/plugin/README.md:3-7`). The plugin registers those bins as
 `mcpServers.mcp` and `lspServers.okfit`, so the six MCP tools reach an
 agent as `mcp__plugin_okfit_mcp__<tool>` — see
-`okf/interfaces/okfit-mcp.md` — and the language server publishes
+`interfaces/okfit-mcp.md` — and the language server publishes
 diagnostics without a tool call — see [LSP](lsp.md).
 
 ## Dependencies, not peers

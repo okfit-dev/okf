@@ -9,10 +9,10 @@ tags:
   - architecture
 generated:
   by: okfit/claude-code
-  at: 2026-12-30T18:44:08Z
+  at: 2026-12-30T21:20:38Z
 x-okfit-integrity:
   generated:
-    body: 7d2e874fbcf81883
+    body: 5a3ca921aeccfcda
   verified:
     by: human:spencer
     at: 2026-12-30T19:44:47Z
@@ -65,7 +65,7 @@ okfit's monorepo root holds the eight `@okfit` packages under `packages/*` (`cor
   `test-sequencer.ts`) and the e2e children's resolve hook
   (`built-siblings.mjs`, `e2e-siblings.mjs`); see [Tests run in
   tiers](../decisions/test-tiers.md).
-- `tools/okf/style.ts` -- this repository's own [style rules](../glossary/style-rule.md), as a plugin named `house` that `.config/okfit.toml` declares. Its style `docs` extends okfit's `plain`, and `okf/` is held to it. The root `package.json` has `@okfit/sdk` as a dev dependency for this file. Its test is `packages/plugin/__test__/houseStyle.test.ts`.
+- `bundles/shared/` -- the mounted clone of `okfit-dev/okf`, which holds these pages. Git ignores it, and `pnpm exec okfit bundles mount` makes it. The [style rules](../glossary/style-rule.md) of the pages are there too, in `tools/style.ts`: a plugin named `house`, whose style `docs` extends okfit's `plain`.
 - `layers.json` -- the intended package-dependency layering (`plugin` → `cli`/`mcp`/`lsp` → `engine` → `profiles` → `sdk` → `core`), checked against the real package manifest graph by `packages/plugin/__test__/e2e/workspaceLayering.e2e.test.ts` through `@effected/workspaces/testing`'s `WorkspaceLayering`/ `LayerPolicy` -- see [okfit's front ends build on @effected/{engine,cli,mcp} rather than hand-rolled equivalents](../decisions/effected-kit-adoption.md).
 
 ## Rules
@@ -86,12 +86,12 @@ okfit's monorepo root holds the eight `@okfit` packages under `packages/*` (`cor
   `@effected/plugin/tsconfig/effect.json`, extended after the kit preset; an
   Effect error fails it, a warning does not.
 - `pnpm lint` -- Biome.
-- `pnpm lint:md` -- okfit's `markdown/*` rules over every Markdown file (`lib/lint-md.mjs`), then markdownlint-cli2 over the changesets. It writes nothing; `pnpm lint:md:fix` applies the safe fixes.
-  - The rules, their settings and the files outside `okf/` are in `.config/okfit.toml`: every rule is an error except the line length, the required headings and the proper names. So a finding in `okf/` also fails `pnpm okf:check`.
-  - The script reports the Markdown findings only, since the rest is `okf:check`'s. It runs okfit from source, so it needs an install and no build, and it fails with a message where okfit is not installed or `okf/` is not checked out. It says how many files it linted, and fails when that is none in `okf/` or none outside it.
+- `pnpm lint:md` -- okfit's `markdown/*` rules over the repository's own Markdown files (`lib/lint-md.mjs`), then markdownlint-cli2 over the changesets. It writes nothing; `pnpm lint:md:fix` applies the safe fixes.
+  - The rules, their settings and the files are in `.config/okfit.toml`: every rule is an error except the line length, the required headings and the proper names. The mounted pages are not among the files.
+  - The script names every file to okfit as a glob, so `--fix` never writes in a mounted bundle. It runs okfit from source, so it needs an install and no build, and it fails with a message where okfit is not installed. It says how many files it linted, and fails when that is none.
   - markdownlint-cli2 stays for `.changeset/*.md`, because the rules for changesets come from the changeset package as a markdownlint plugin. Its config stays at `lib/configs/.markdownlint-cli2.jsonc`, where `savvy` and the editor look for it.
-  - The pre-commit hook does the same for the staged files, with fixes (`lib/configs/lint-staged.config.ts`). It hands okfit the staged files outside `okf/` as one glob, so okfit's own scope picks from them and a file that `pnpm lint:md` does not lint is left alone. A finding with no safe fix stops the commit.
-  - The bot's `Markdown` check runs `pnpm lint:md` on a checkout that has `okf/`, after an install and no build.
+  - The pre-commit hook does the same for the staged files, with fixes (`lib/configs/lint-staged.config.ts`). It hands okfit the staged files as one glob, so okfit's own scope picks from them and a file that `pnpm lint:md` does not lint is left alone. A finding with no safe fix stops the commit.
+  - The bot's `Markdown` check runs `pnpm lint:md` after an install and no build.
 - `pnpm test` -- Vitest across the monorepo: every test file, at full depth,
   after a whole-workspace `turbo run build`, which
   `vitest.setup.ts` runs as the global setup. `OKFIT_TEST_TIER` selects a
@@ -118,14 +118,14 @@ okfit's monorepo root holds the eight `@okfit` packages under `packages/*` (`cor
     pnpm and bun (`devEngines.runtime` names bun so `silk-runtime-action`
     installs it); locally they run whichever of npm, pnpm and bun are
     installed.
-  - `okf` (`ci:okf`, after `okf:check`): the files that read this repository's
-    own `okf/`, named in `OKF_TESTS`. `ci:okf` is the bot's OKF lane, the one
-    lane that runs okfit's checks of `okf/`; the `Markdown` check runs the Markdown rules over it too.
+  - `okf` (`ci:okf`, after `okf:check`): the files that read these
+    mounted pages, named in `OKF_TESTS`. `ci:okf` is the bot's OKF lane, the one
+    lane that mounts them.
   - `Build` is not a tier: the bot's `Build` lane runs `ci:build` on every pull
     request, which type-checks and builds every package. The tiers build only
     what their tests read, so this lane is what covers the rest.
   - `Shell Tests` is a lane of its own, beside `Build` with no build before it:
-    it runs `test:bats`, without the one case that reads `okf/`.
+    it runs `test:bats`, without the one case that reads these pages.
   - The bot's lanes are dispatches of `.github/workflows/silk.yml` on `main`,
     planned from the recipe `npm-library@1` and reported as one summary check,
     `Savvy Web`; see [Tests run in tiers](../decisions/test-tiers.md).
@@ -134,15 +134,11 @@ okfit's monorepo root holds the eight `@okfit` packages under `packages/*` (`cor
     `lib/scripts/test-builds.ts`, pinned by `testBuilds.test.ts` beside it.
     An unknown `OKFIT_TEST_TIER`, the empty string too, throws.
 - `pnpm test:bats` -- BATS for the plugin's shell scripts, except the one case
-  tagged `okf`, which reads `okf/`.
+  tagged `okf`, which reads these pages.
 - `pnpm test:bats:okf` -- that case alone; it fails when the bundle or the
   okfit CLI is missing.
-- `pnpm okf:check` -- the bundle gate (`lib/okf-check.mjs`): `okfit validate` over `okf/` (errors fail;
-  warnings are reported only, as annotations) plus `okfit sync --dry-run`
-  (fails when sync would write anything). Bundle content is gated here, not in
-  the dogfood e2e suite, which is only a structural smoke check (#381).
-- `pnpm ci:okf` -- every check of `okf/`: `okf:check`, the `okf` test tier,
-  then `test:bats:okf`.
+- `pnpm okf:check` -- mounts these pages and runs okfit over the bundle `tooling` (`lib/okf-check.mjs`): `okfit validate`, then `okfit sync --dry-run`. It prints what they find, as annotations in CI, and a finding does not fail it. It fails when the mount fails or okfit gives no report. The pages are gated in `okfit-dev/okf`.
+- `pnpm ci:okf` -- `okf:check`, the `okf` test tier, then `test:bats:okf`.
 - `pnpm claude` -- Claude Code with the local plugin loaded.
 
 Scope a single package's tests with `pnpm vitest run packages/core`

@@ -7,10 +7,10 @@ tags:
   - architecture
 generated:
   by: okfit/claude-code
-  at: 2026-12-30T18:44:08Z
+  at: 2026-12-30T21:20:38Z
 x-okfit-integrity:
   generated:
-    body: f9fa610a8b8c79d2
+    body: 519ef82f6aa4d39c
 ---
 
 # okfit
@@ -50,6 +50,10 @@ The D/P/K/M/F ruling ids cited throughout this bundle (for example D-6, K-7,
 M-20) refer to design records kept outside this repository, local and
 gitignored; the bundle text itself is self-contained and never depends on
 resolving one of those ids to read.
+
+## Scope: these pages
+
+This bundle is about the okfit monorepo, `okfit-dev/okfit`, and what affects several of okfit's repositories. It sits in `okfit-dev/okf` beside the bundles of the other repositories, and each repository mounts them all. A page goes in the bundle of the repository whose work would make it wrong.
 
 ## Scope: several bundles
 

@@ -9,10 +9,10 @@ tags:
   - architecture
 generated:
   by: okfit/claude-code
-  at: 2026-12-30T18:44:08Z
+  at: 2026-12-30T21:20:38Z
 x-okfit-integrity:
   generated:
-    body: a6ff7642421bbeb8
+    body: c05459dc8d32d918
   verified:
     by: human:spencer
     at: 2026-12-30T19:44:47Z
@@ -100,7 +100,7 @@ Its filesystem refuses to read a FIFO, a socket or a device (`regularFiles.ts`).
 
 ## Config discovery and the five programs
 
-`config/layer.ts#buildConfigLayer` builds the two-branch `AppConfig.layer` call (`--config <file>` given vs. the upward-walk-plus-XDG chain) that `okfit-config-schema.md` and `okf/decisions/cli-config-discovery-*.md` describe from the consumer's side. A config that fails decode surfaces as `malformed config <path>: <key>: <reason>`, naming every failing key and its reason (the layer and `OkfitConfig.read` decode with `errors: "all"`). `validate/run.ts`, `verify/{locate, splice,run}.ts`, `sync/{generated,index,log,write,run}.ts`, and `init/scaffold.ts` are the five programs; `render/*.ts` holds the envelope half of each JSON contract (`ContextEnvelope`, `VerifyEnvelope`, `SyncEnvelope`, `JsonEnvelope`/`JsonErrorEnvelope`), leaving each front end's human-readable rendering to render there instead. `version.ts` exports `ENGINE_VERSION`, the one build-time constant in this package (`process.env.__PACKAGE_VERSION__`, replaced by the bundler). Every envelope renderer stamps it as `engine_version` itself rather than taking it from the caller. The renderers also take an optional `distribution` the front ends thread through from `main()`. See [The engine version, not the producer version, is what a report is compared on](../decisions/comparable-version.md). `machineConfigPaths` names the user and system config files, whether they exist or not; the language server watches them.
+`config/layer.ts#buildConfigLayer` builds the two-branch `AppConfig.layer` call (`--config <file>` given vs. the upward-walk-plus-XDG chain) that `okfit-config-schema.md` and `decisions/cli-config-discovery-*.md` describe from the consumer's side. A config that fails decode surfaces as `malformed config <path>: <key>: <reason>`, naming every failing key and its reason (the layer and `OkfitConfig.read` decode with `errors: "all"`). `validate/run.ts`, `verify/{locate, splice,run}.ts`, `sync/{generated,index,log,write,run}.ts`, and `init/scaffold.ts` are the five programs; `render/*.ts` holds the envelope half of each JSON contract (`ContextEnvelope`, `VerifyEnvelope`, `SyncEnvelope`, `JsonEnvelope`/`JsonErrorEnvelope`), leaving each front end's human-readable rendering to render there instead. `version.ts` exports `ENGINE_VERSION`, the one build-time constant in this package (`process.env.__PACKAGE_VERSION__`, replaced by the bundler). Every envelope renderer stamps it as `engine_version` itself rather than taking it from the caller. The renderers also take an optional `distribution` the front ends thread through from `main()`. See [The engine version, not the producer version, is what a report is compared on](../decisions/comparable-version.md). `machineConfigPaths` names the user and system config files, whether they exist or not; the language server watches them.
 
 `render/distribution.ts`'s `Distribution`/`DistributionField` are now
 re-exported from `@effected/kit` rather than declared locally, so
@@ -431,7 +431,7 @@ Checkout reads and `verifyTree.ts`'s validation of the edited tree run strict (s
 
 An engine that resolves a folder asks `unsettled.ts` once per resolution and keeps the answer in `BundleSet.unsettled`: the findings, and the paths of the records it looked for. For a set the caller resolved, the set step asks. The findings stay out of `set.issues`, because `sync`, `stale` and the listings print and count those. A submit's own validation of the edited tree leaves the finding out, so it never blocks a submit.
 
-The CLI, the hooks and the monitor print only those fixed reasons and validated values. The reasoning is in [`okfit bundles settle` follows each submitted pull request](../decisions/bundles-settle-flow.md). The outcomes and exit codes are in `okf/interfaces/cli-commands.md`; the reasoning is in [`okfit bundles submit` carries a checkout's edits to its knowledge repository](../decisions/bundles-submit-flow.md).
+The CLI, the hooks and the monitor print only those fixed reasons and validated values. The reasoning is in [`okfit bundles settle` follows each submitted pull request](../decisions/bundles-settle-flow.md). The outcomes and exit codes are in `interfaces/cli-commands.md`; the reasoning is in [`okfit bundles submit` carries a checkout's edits to its knowledge repository](../decisions/bundles-submit-flow.md).
 
 `carried.ts` keeps the working edits as a commit under a private ref while a move is made, `putBack.ts` puts back the edits a stopped move had set aside, and `restore.ts` is `--restore`.
 
@@ -773,7 +773,7 @@ The module of a plugin is a config source of role `plugin` (`engine/folders.ts`)
 `__test__/engine/parity.int.test.ts` pins the engine's `okfit validate --format json` report to stored ones under `__test__/fixtures/json/`. The reports cover a single bundle, a set with mounted bundles, projects that between them raise every lint code, and one whose load-time codes interleave across files. Each of the projects has its report, its unsorted finding order (compared per file, the order every consumer sorts or publishes in) and an `edit`-tier report. They were stored before any lint became a check and are never rewritten to make a run pass. The envelope is built without `okfit_version`, `producer` and `distribution`. A malformed config and a set that cannot exist fail as the resolution does.
 
 `__test__/engine/parityRepository.int.test.ts` runs the engine over this repository's own
-`okf/` as a smoke test only (no conformance error, at least one concept): `run` and
+mounted pages as a smoke test only (at least one concept): `run` and
 `runSet` both go through the engine, so there is no second path to compare it with. It reads
 the bundle, so it is one of the files of the `okf` tier (see [Tests run in
 tiers](../decisions/test-tiers.md)).

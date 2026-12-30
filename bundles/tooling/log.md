@@ -103,6 +103,10 @@
 * Updated stale --verify rolls stale_after forward, and plain verify never does
 * Updated What daily use of the shared bundles shows we could improve
 * Added Two narrow interrupt windows in the LSP session registry are documented, not closed
+* Updated Contributor guides
+* Updated Every paragraph and list item is one source line
+* Updated Tests run in tiers chosen by file name and three named lists, and e2e children run built siblings
+* Updated Routers point into bundles and import nothing from a mount
 
 ## 2026-12-29
 

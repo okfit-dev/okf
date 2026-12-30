@@ -7,7 +7,7 @@ resource: okfit:packages/cli/README.md
 status: stable
 generated:
   by: okfit/claude-code
-  at: 2026-12-30T18:44:08Z
+  at: 2026-12-30T21:20:38Z
 tags:
   - architecture
 verified:
@@ -101,7 +101,7 @@ verified:
     at: 2026-12-30T19:44:47Z
 x-okfit-integrity:
   generated:
-    body: 49f255308f1ddcf6
+    body: 7460e52976ebb2d0
   verified:
     by: human:spencer
     at: 2026-12-30T19:44:47Z
@@ -1047,7 +1047,7 @@ Four of those fields are about versions, and only two of them are worth comparin
 - `trust`: `null` unless `--trust` was given, else `concepts`, `drifted`, `stale`, `unverified`, `drifted_ids`, `stale_ids`, `code_changed` and `code_not_recorded`. The last two count the concepts whose cited code changed since a human verified them, and those with a cited file that has no recorded digest. The human output has a `cited code:` line when either is not zero.
 - `bundles` and `config_sources`: the declared bundles with `description` and `purpose`, and the loaded config files.
 - `bundle_root` and `index_path`, which are `null` for a set with no bundle of its own.
-- `config_schema_version`, core's `CONFIG_SCHEMA_VERSION`: the `major.minor` label of the schema the loaded config was checked against (`okf/interfaces/okfit-config-schema.md`).
+- `config_schema_version`, core's `CONFIG_SCHEMA_VERSION`: the `major.minor` label of the schema the loaded config was checked against (`interfaces/okfit-config-schema.md`).
 
 It also carries `cli_version`, the running `@okfit/cli` version (`null` only when the envelope is built outside the CLI). The agent plugin's SessionStart hook compares it to the minimum CLI the plugin declares and treats a missing value as an outdated CLI ([the minimum-CLI Decision](../decisions/plugin-declares-minimum-cli.md)). Its last key is `security` ([what is checked and what is not](#what-is-checked-and-what-is-not)). `okfit verify --format json` prints a distinct `VerifyEnvelope` with `schema`, `okfit_version`, `engine_version`, `distribution`, `id`, `path`, `verified`, `status` (`{ from, to }` or `null` without `--stable`/`--draft`), `dry_run`, `exit_code`. `okfit verify --all`/`--type --format json` prints a distinct `VerifyBatchEnvelope` instead, with `schema`, `okfit_version`, `engine_version`, `distribution`, `verified_by`, `verified_at`, `concepts`, `skipped`, `dry_run`, `exit_code`. A run over several bundles prints an array of them, each with a `bundle`; an entry for a bundle that refused or failed has `refused` (`reason`, `message`) instead of `verified_by` and `verified_at`, and `exit_code` is that bundle's own. `okfit query list --format json` prints `QueryListEnvelope` (`schema`, `okfit_version`, `engine_version`, `distribution`, `total`, `items`); `query get` prints `QueryGetEnvelope` (same header, `concept`: the summary fields plus `frontmatter`, `links` and `drift`); `query neighbors` prints `QueryNeighborsEnvelope` (same header, `id`, `outgoing`, `incoming`). `okfit lint --format json` reuses `JsonEnvelope` unchanged — same shape as `okfit validate`'s — with `summary.conformance_errors` always `0` and no `core.conformance`-sourced entry ever in `diagnostics`. With `--fix`, and only then, it has `lint_fixes`: `dry_run`, and `bundles`, one entry per bundle the run covered. Each has `bundle`, `applied` (`path`, `codes`), `refused` (`file`, `codes`, `reason`), `drifts`, `settled` (`false` when a file in `refused` is one whose fixes keep changing each other). It also has `failed` (`message`, `exit_code`, `written`) or `skipped: "read-only"` when it was not fixed. When the run covered [Markdown outside the bundles](#markdown-outside-the-bundles) it has `outside` (`files`, how many were linted, and `unread`, each with `file` and `reason`), their findings carry no `bundle`, and `lint_fixes.outside` holds `applied`, `refused`, `settled` and, when a write failed, `failed`. `okfit graph --format json` prints a distinct `GraphEnvelope` with `schema`, `okfit_version`, `engine_version`, `producer`, `distribution`, `okf_version`, `root`, `profile`, `summary` (`nodes`, `edges`), `nodes`, `edges`. `okfit stale --format json` prints a distinct `StaleEnvelope` with `schema`, `okfit_version`, `engine_version`, `producer`, `distribution`, `okf_version`, `root`, `profile`, `as_of`, `summary` (`concepts`, `stale`, `malformed`), `items`, `malformed`. An infrastructure failure under `--format json` prints `JsonErrorEnvelope` — `schema`, `okfit_version`, `engine_version`, `distribution`, `exit_code`, `error` — and nothing else on stdout. `exit_code` is `3` for most errors, or `64` when the underlying typed error is one of the usage-tier errors that carries its own `[Runtime.errorExitCode]` (`SyncStagedLogError`, `VerifySelectionError`, `UnknownBundleError`, `UnknownPluginError`, `BundleReadOnlyError`, `BundleSetConfigError`). It is `1` when git cannot be asked about the project's own repository (`ProjectGitError`). A usage error the argument parser raises prints the same envelope with `exit_code` `64` and the parser's error tag — it always matches the process's own exit code.
 

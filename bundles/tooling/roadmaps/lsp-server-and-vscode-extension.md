@@ -33,7 +33,7 @@ sources:
     resource: https://github.com/redhat-developer/yaml-language-server
 generated:
   by: okfit/claude-code
-  at: 2026-12-30T18:44:08Z
+  at: 2026-12-30T21:20:38Z
 verified:
   - by: human:spencer
     at: 2026-09-22T20:19:51Z
@@ -51,7 +51,7 @@ verified:
     at: 2026-12-30T19:44:47Z
 x-okfit-integrity:
   generated:
-    body: f52deffaca613bf5
+    body: 0f44eaf3b6461ffe
   verified:
     by: human:spencer
     at: 2026-12-30T19:44:47Z
@@ -172,7 +172,7 @@ repository's own bundle.
    2.1.280 with `--plugin-dir plugins/claude-code` (the plugin has since moved to `plugin/`, loaded with `--plugin-dir plugin/builds/claude`): the debug log shows
    `Loaded 1 LSP server(s) from plugin: okfit` and `LSP server instance
    started: plugin:okfit:okfit`, and an Edit appending a broken link to
-   `okf/modules/lsp.md` produced a diagnostics attachment naming
+   `modules/lsp.md` produced a diagnostics attachment naming
    `broken-links` for that file; the second Edit, which removed the line,
    produced no attachment, and the file was restored (`okf/` clean).
    The run left the PostToolUse validate hook's context output on rather

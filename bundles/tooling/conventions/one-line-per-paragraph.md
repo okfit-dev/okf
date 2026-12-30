@@ -10,10 +10,10 @@ sources:
     title: The same rule for the published pages.
 generated:
   by: okfit/claude-code
-  at: 2026-12-24T03:56:07Z
+  at: 2026-12-30T21:20:38Z
 x-okfit-integrity:
   generated:
-    body: 893a3992e6683436
+    body: e49ba48d0f34f236
   verified:
     by: human:spencer
     at: 2026-12-24T16:11:06Z
@@ -29,7 +29,7 @@ verified:
 
 ## Rule
 
-- Write each paragraph and each list item of an `okf/` page on one source line, however long it is. Do not hard-wrap prose at a column.
+- Write each paragraph and each list item of a page on one source line, however long it is. Do not hard-wrap prose at a column.
 - Leave the line-length rule, `markdown/line-length` (MD013), off.
 - Unwrap an older page only when you edit it anyway. Do not rewrap pages in bulk.
 - Code blocks, tables and frontmatter keep their own line breaks, and so does a line break the reader is meant to see.

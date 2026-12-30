@@ -7,7 +7,7 @@ resource: okfit:plugin/pluginfinity.config.ts
 status: stable
 generated:
   by: okfit/claude-code
-  at: 2026-12-30T18:44:08Z
+  at: 2026-12-30T21:20:38Z
 tags:
   - architecture
 verified:
@@ -67,7 +67,7 @@ verified:
     at: 2026-12-30T19:44:47Z
 x-okfit-integrity:
   generated:
-    body: 74ed9b3242f6bc63
+    body: 2fa161fcffed77d7
   verified:
     by: human:spencer
     at: 2026-12-30T19:44:47Z
@@ -160,9 +160,7 @@ checkouts, declared bundles, types, index, tags):
    `validate`) as a `bash` code block, one complete command per line, spelled with
    that command, so the user can edit it and run it with `!`.
    When the bundle selects a [writing style](okfit-config-schema.md#bundle-style), one more line names the style. It tells the agent to look a rule or a word up with `find_style_rules`, `okfit style <rule>` or `okfit style --word <text>`. The line comes from `style` in the envelope, and an envelope whose `style` has no `lookup` gives none.
-3. **Checkouts** (below), then, for a set with no bundle of its own, the declared
-   bundles (name, state, access, path, description). They come right after the
-   instructions so a read-only warning is never the part a cut removes. A cut
+3. **Checkouts** (below), then the bundles (name, state, access, path, description): every declared bundle of a set with no bundle of its own, and the other bundles beside the project's own one. When none is there because a checkout is not mounted, the block says that, and not that none is declared. They come right after the instructions so a read-only warning is never the part a cut removes. A cut
    Checkouts block drops whole entries (never between an entry's first line and its
    access line) and ends in `[truncated at N bytes; K of M checkouts shown — treat
    any checkout not shown as read-only, ...]`.
@@ -195,7 +193,7 @@ checkouts, declared bundles, types, index, tags):
 
 The whole block never exceeds 6,000 bytes (about 4,000 on this repository). Each
 section has its own cap (checkouts 2,000, types 2,000, index 1,500, tags 600,
-declared bundles 2,000) and is sized, in the priority order above, out of what is
+declared bundles 2,000, or 1,200 beside a bundle of the project's own) and is sized, in the priority order above, out of what is
 left of the 6,000 after the header, the instructions and the closing notes. Every
 notice and the index's end and note lines are charged to that budget before the
 next section is sized, so the sections sum to at most 6,000 bytes and the
@@ -747,5 +745,5 @@ the loader exports `OKFIT_PROJECT_DIR` before resolving the project's own
 verbatim (`mcp__plugin_okfit_mcp__describe_vocabulary` on Claude Code, `mcp/<tool>` on
 Copilot,
 `list_concepts`, `get_concept`, `concept_neighbors`, `stale_report`,
-`validate_bundle`) — see `okf/interfaces/okfit-mcp.md` for the tool
+`validate_bundle`) — see `interfaces/okfit-mcp.md` for the tool
 contract itself.
