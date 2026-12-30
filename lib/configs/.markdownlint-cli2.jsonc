@@ -103,14 +103,14 @@
 					"front_matter_title": ""
 				}
 			},
-			"filter": ["okfit/**/*.md", "!okfit/**/index.md"]
+			"filter": ["*/**/*.md", "!*/**/index.md"]
 		},
 		{
 			"combine": "merge",
 			"config": {
 				"MD025": false
 			},
-			"filter": ["okfit/**/index.md"]
+			"filter": ["*/**/index.md"]
 		}
 	]
 }

@@ -1,0 +1,33 @@
+---
+type: Roadmap
+title: What daily use of the shared bundles shows we could improve
+description: A running record of what the software-project types and okfit itself could do better, found while okfit's repositories share their bundles; nothing on it is decided.
+status: draft
+x-okfit-gate: Every okfit repository mounts the shared bundles, and each entry here is an issue, a Decision or removed.
+tags:
+  - dx
+  - docs
+---
+
+# What daily use of the shared bundles shows we could improve
+
+The `software-project` types were designed for one repository with one bundle. The bundles move with the types as they are. What gets in the way is written here first, so that a change to a type rests on several cases and not on one.
+
+## Gate
+
+Every okfit repository mounts the shared bundles, and each entry below has become an issue or a Decision, or was removed because it did not matter.
+
+## Types
+
+Add an entry when a page fits no type well, when two types fit equally, or when a type's guidance did not help. Name the page and say what was missing.
+
+- **Every bundle has a `project` page.** The id `project` is then in every bundle, so `okfit query get project` always needs `--bundle`.
+- **A new bundle starts with 24 files,** nearly all of them the empty index of a type that the bundle may never use.
+
+## okfit
+
+- **`okfit bundles add` can pick a name that a bundle of the project has.** A repository called `okf` gets the name of the project's own bundle. It could ask for `--name`.
+- **`okfit init --add-bundle` gives every bundle the same description.** An agent chooses a bundle by that line, so the command could ask for one.
+- **`okfit bundles settle` leaves the deleted branch's name in the checkout,** as `origin/okf/<topic>`.
+- **Moving a bundle to another repository is work by hand.** Each path to code becomes a named reference, and that change alone voids the human verification of the page.
+- **Nothing ties a page change to the code change it describes** when the two merge in different repositories.

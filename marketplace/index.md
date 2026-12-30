@@ -1,12 +1,12 @@
 ---
 okf_version: '0.3'
-title: okfit
-description: What this project is, how it is built, and why it is built that way.
+title: okfit marketplace
+description: "The Claude Code plugin marketplace that lists okfit's agent plugins, and its manifest."
 ---
 
 # Project
 
-* [okfit shared knowledge](project.md) - Knowledge that spans okfit's repositories, kept as one OKF bundle that each repository can mount.
+* [okfit skills marketplace](project.md) - The Claude Code plugin marketplace that lists okfit's agent plugins, and the manifest that defines it.
 
 # Subdirectories
 
