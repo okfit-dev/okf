@@ -7,6 +7,12 @@ x-okfit-gate: Every okfit repository mounts the shared bundles, and each entry h
 tags:
   - dx
   - docs
+generated:
+  by: okfit/claude-code
+  at: 2026-12-30T20:48:59Z
+x-okfit-integrity:
+  generated:
+    body: 8f4ac9707454a098
 ---
 
 # What daily use of the shared bundles shows we could improve
