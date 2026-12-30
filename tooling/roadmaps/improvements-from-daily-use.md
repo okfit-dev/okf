@@ -30,6 +30,7 @@ Add an entry when a page fits no type well, when two types fit equally, or when 
 - **`okfit init --add-bundle` gives every bundle the same description.** An agent chooses a bundle by that line, so the command could ask for one.
 - **Other tools read the mounted pages.** okfit hides a clone through `.git/info/exclude`, which many tools do not read. In `website` and `skills` the project's Markdown linter reported errors in the mounted pages, and it is set to fix files too. A line in `.gitignore` solved it, which `okfit bundles add` could write or suggest.
 - **A checkout without the mount does not say how to get it.** `okfit validate` says that there are no bundles and exits with 0. It could name `okfit bundles mount`.
+- **`okfit bundles submit` carries only files of the bundles.** Renaming a bundle also changes the `README.md` and `CLAUDE.md` of the shared repository, so that needed an ordinary pull request.
 - **`okfit bundles settle` leaves the deleted branch's name in the checkout,** as `origin/okf/<topic>`.
 - **Moving a bundle to another repository is work by hand.** Each path to code becomes a named reference, and that change alone voids the human verification of the page.
 - **Nothing ties a page change to the code change it describes** when the two merge in different repositories.
