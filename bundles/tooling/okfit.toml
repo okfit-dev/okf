@@ -6,9 +6,9 @@ profile = "software-project"
 # This bundle's own words over okfit's `plain` style: `pnpm exec okfit style` lists them.
 style = "house/docs"
 
-# The rules are code: tools/style.ts. Declaring a plugin is what makes okfit run it.
+# The rules are code: style.ts. Declaring a plugin is what makes okfit run it.
 [plugins.house]
-path = "../../tools/style.ts"
+path = "style.ts"
 
 # Pages cite the code of the monorepo as `okfit:<path in the repository>`.
 [references.okfit]
