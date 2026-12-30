@@ -42,3 +42,5 @@ Add an entry when a page fits no type well, when two types fit equally, or when 
   ```
 
 - **`okfit bundles settle` names the check that sums up the others.** A pull request failed on `Markdown`, and settle named only the required check, `Savvy Web`. It could name each failed check, with a link to its log.
+- **`okfit init --add-bundle` adds a bundle only at the root of the repository.** Here the bundles are in `bundles/`, so that other folders at the root are plainly not bundles. The command says to create the folder by hand.
+- **`okfit bundles settle` keeps a backup file after the change has merged.** It says that the file may hold edits that are not in the checkout, also when all of them are.

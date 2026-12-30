@@ -103,14 +103,14 @@
 					"front_matter_title": ""
 				}
 			},
-			"filter": ["*/**/*.md", "!*/**/index.md"]
+			"filter": ["bundles/**/*.md", "!bundles/**/index.md"]
 		},
 		{
 			"combine": "merge",
 			"config": {
 				"MD025": false
 			},
-			"filter": ["*/**/index.md"]
+			"filter": ["bundles/**/index.md"]
 		}
 	]
 }

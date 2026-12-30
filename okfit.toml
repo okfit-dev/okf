@@ -1,7 +1,7 @@
 #:schema https://raw.githubusercontent.com/spencerbeggs/okfit/main/schemas/1.0/config.json
 
 [bundle_set]
-discover = ["*/okfit.toml"]
+discover = ["bundles/*/okfit.toml"]
 
 # How `okfit bundles submit` sends a change here: a signed commit on a branch of its own, and a pull request that the
 # merge queue lands when its checks pass. A change to the paths in needs_approval also waits for a review.

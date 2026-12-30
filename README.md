@@ -1,12 +1,12 @@
 # okfit-dev/okf
 
-okfit's shared [OKF](https://github.com/open-knowledge-format/open-knowledge-format) knowledge bundles. Each top-level directory with an `okfit.toml` is one bundle; the root [`okfit.toml`](okfit.toml) discovers them. Changes merge through the merge queue.
+okfit's shared [OKF](https://github.com/open-knowledge-format/open-knowledge-format) knowledge bundles. Each directory of [`bundles/`](bundles) with an `okfit.toml` is one bundle; the root [`okfit.toml`](okfit.toml) discovers them. Changes merge through the merge queue.
 
 | Bundle | What it covers |
 | --- | --- |
-| [`tooling`](tooling/index.md) | The [okfit monorepo](https://github.com/okfit-dev/okfit), and what affects several of okfit's repositories |
-| [`website`](website/index.md) | [okfit.dev](https://okfit.dev), the documentation site |
-| [`marketplace`](marketplace/index.md) | The [plugin marketplace](https://github.com/okfit-dev/skills) |
+| [`tooling`](bundles/tooling/index.md) | The [okfit monorepo](https://github.com/okfit-dev/okfit), and what affects several of okfit's repositories |
+| [`website`](bundles/website/index.md) | [okfit.dev](https://okfit.dev), the documentation site |
+| [`marketplace`](bundles/marketplace/index.md) | The [plugin marketplace](https://github.com/okfit-dev/skills) |
 
 Every okfit repository can mount all of them. Add a bundle when it has its first page.
 
