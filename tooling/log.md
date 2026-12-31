@@ -18,6 +18,7 @@
 * Updated The plugin contract
 * Updated AI Plugins
 * Updated okfit
+* Updated Core
 
 ## 2026-12-30
 

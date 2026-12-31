@@ -9,10 +9,10 @@ tags:
   - architecture
 generated:
   by: okfit/claude-code
-  at: 2026-12-30T21:20:38Z
+  at: 2026-12-31T16:25:00Z
 x-okfit-integrity:
   generated:
-    body: 7c34c8f239d06289
+    body: e7171527af2db25d
   verified:
     by: human:spencer
     at: 2026-12-30T19:44:47Z
@@ -261,7 +261,7 @@ offers a fix can tell which finding a diagnostic is about.
 
 ## Prose and writing styles
 
-`Prose.ts` reads a concept as prose over the kit's `MarkdownProse`. `Prose.of` answers a `DocumentProse`, whose `paragraphs` and `sentences` are built when first looked at, once. Each sentence has a name (`heading`, `procedure-step` for an item of a numbered list, `list-item`, `explanation`), its text, its number of words and its exact range in the source. Tables, blockquotes, footnote definitions and images are omitted, and a code span stays as one word. The kit splits the sentences; core's one addition is that a word in lower case may open a sentence when it holds a hyphen, a slash, a `#` or a digit, as `savvy-web/systems` does.
+`Prose.ts` reads a concept as prose over the kit's `MarkdownProse`. `Prose.of` answers a `DocumentProse`, whose `paragraphs` and `sentences` are built when first looked at, once. Its `fields` are the `title` and `description` of the frontmatter, each a `ProseField` whose `sourceRange` gives a place in the source. Each sentence has a name (`heading`, `procedure-step` for an item of a numbered list, `list-item`, `explanation`), its text, its number of words and its exact range in the source. Tables, blockquotes, footnote definitions and images are omitted, and a code span stays as one word. The kit splits the sentences; core's one addition is that a word in lower case may open a sentence when it holds a hyphen, a slash, a `#` or a digit, as `savvy-web/systems` does.
 
 A sentence also has its `asides`: the texts in parentheses in it. Each counts as one word of the sentence and has a number of words of its own.
 
@@ -269,7 +269,7 @@ Three files hold the [writing styles](../interfaces/okfit-config-schema.md#bundl
 
 - `StyleRule.ts` has the schemas of what a plugin writes: a group, a rule with its check, a style and the change a style makes to a rule. It refuses a pattern that is not valid or matches an empty text, and a text that a finding would cut.
 - `StyleBook.ts` puts the rules of all plugins in one graph. `StyleBook.of` answers a book, which resolves a style, looks up a rule, a group or a word, draws the graph, and lists the mistakes of each plugin in `problems`. It runs a plugin's `style_graph` and refuses what that changes outside the plugin's own part.
-- `Style.ts` reads a book for one bundle. `Style.resolve` gives the style a config selects, or nothing. `Style.levels` gives the levels its rules bring, and `Style.words` the rules that know a word. `Style.sentenceLength`, `Style.paragraphLength` and `Style.avoid` give the findings over a document's prose, each with its rule's id and level.
+- `Style.ts` reads a book for one bundle. `Style.resolve` gives the style a config selects, or nothing. `Style.levels` gives the levels its rules bring, and `Style.words` the rules that know a word. `Style.sentenceLength`, `Style.paragraphLength` and `Style.avoid` give the findings over a document's prose, each with its rule's id and level. Only `Style.avoid` reads the `fields`.
 
 The checks and every lookup read the same resolved style, so they cannot disagree. Why rules are data is [a Decision](../decisions/style-rules-are-plugin-data.md).
 
