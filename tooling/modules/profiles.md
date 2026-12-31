@@ -9,10 +9,10 @@ tags:
   - architecture
 generated:
   by: okfit/claude-code
-  at: 2026-12-30T10:03:18Z
+  at: 2026-12-31T18:13:21Z
 x-okfit-integrity:
   generated:
-    body: f3495e62a520830f
+    body: 327152267ec512fa
   verified:
     by: human:spencer
     at: 2026-12-30T16:15:30Z
@@ -43,10 +43,10 @@ gives a concept of these types the headings its shape requires whether or not th
 codes are on; see [the
 Decision](../decisions/profile-shapes.md).
 
-It also declares the writing style `plain` ([how a bundle selects one](../interfaces/okfit-config-schema.md#bundle-style)) and selects it for nobody. A project turns it on with `[bundle] style = "plain"`. The style has 44 rules in seven groups:
+It also declares the writing style `plain` ([how a bundle selects one](../interfaces/okfit-config-schema.md#bundle-style)) and selects it for nobody. A project turns it on with `[bundle] style = "plain"`. The style has 46 rules in seven groups:
 
 - length: a sentence of at most 40 words and a paragraph of at most eight sentences, both at `info`;
-- spelling and short forms, such as "for example" in place of `e.g.`;
+- spelling and short forms, such as "for example" in place of `e.g.` and "and" in place of a plus sign;
 - word choice, such as "to" in place of `in order to`;
 - permission and possibility: "can", "may" and "must";
 - actions, and things and states: one word for one thing. These rules only advise.
