@@ -16,6 +16,8 @@
 * Updated okfit CLI — validate, init, context, verify, query, sync, lint, graph, stale, style
 * Updated okfit config file schema
 * Updated The plugin contract
+* Updated AI Plugins
+* Updated okfit
 
 ## 2026-12-30
 

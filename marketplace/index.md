@@ -6,7 +6,7 @@ description: "The Claude Code plugin marketplace that lists okfit's agent plugin
 
 # Project
 
-* [okfit skills marketplace](project.md) - The Claude Code plugin marketplace that lists okfit's agent plugins, and the manifest that defines it.
+* [okfit skills marketplace](project.md) - The marketplace that lists okfit's agent plugins for Claude Code and GitHub Copilot, and the manifests that define it.
 
 # Subdirectories
 
