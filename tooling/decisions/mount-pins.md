@@ -16,11 +16,11 @@ sources:
     title: The mounts slice of the multi-bundle epic.
 generated:
   by: okfit/claude-code
-  at: 2026-12-31T00:55:22Z
+  at: 2026-12-31T02:18:19Z
 status: stable
 x-okfit-integrity:
   generated:
-    body: 82009e7d77755623
+    body: 6c588e11a97dea4f
   verified:
     by: human:spencer
     at: 2026-12-30T19:44:47Z
@@ -86,7 +86,7 @@ checkout of a project must not silently change what the project's history says.
   `okfit validate` then reads what is present (see [A missing mount is not
   mounted](missing-mounts.md)).
 
-- **A new submodule has one commit of history.** okfit adds it with a depth of one and records `shallow = true` in `.gitmodules`, so every other clone of the project is as small. When the pin and the followed branch share no commit in that short history, git would call them diverged. `mount`, `update`, `submit` and `settle` then fetch the rest of the history first.
+- **A new submodule has one commit of history.** okfit adds it with a depth of one and records `shallow = true` in `.gitmodules`, so every other clone of the project is as small. A submodule whose `branch` is not the remote's default is added with its full history, because git's short add fetches only the default branch. When the pin and the followed branch share no commit in that short history, git would call them diverged. `mount`, `update`, `submit` and `settle` then fetch the rest of the history first.
 
 ## Alternatives rejected
 

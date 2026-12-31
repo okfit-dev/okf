@@ -7,7 +7,7 @@ resource: okfit:packages/cli/README.md
 status: stable
 generated:
   by: okfit/claude-code
-  at: 2026-12-31T00:55:22Z
+  at: 2026-12-31T02:18:19Z
 tags:
   - architecture
 verified:
@@ -101,7 +101,7 @@ verified:
     at: 2026-12-30T19:44:47Z
 x-okfit-integrity:
   generated:
-    body: 1cae42c76df67bd0
+    body: 6f102158878d97ab
   verified:
     by: human:spencer
     at: 2026-12-30T19:44:47Z
@@ -815,7 +815,7 @@ and `update` always fetch what they need.
   staged, never committed). `mount` never moves a pin. A clean submodule goes forward to a newer pin that
   the project records, for example after a pull. A clone gets a `.git/info/exclude` entry in the project's repository.
 - **`mount` applies [`sparse`](okfit-config-schema.md#sparse).** Only the listed files and directories, and the repository's okfit config, are in the working tree. A checkout with local changes is skipped `dirty` when its selection would change.
-- **A new submodule gets one commit of history.** `.gitmodules` records `shallow = true` for it.
+- **A new submodule gets one commit of history.** `.gitmodules` records `shallow = true` for it. When its `branch` is not the repository's default branch, `mount` adds it with the full history.
 - **`update`** fast-forwards each managed checkout to the remote branch it follows (the declared
   `branch`, else the remote's default). For a submodule the new commit is staged as the new pin and
   never committed.
