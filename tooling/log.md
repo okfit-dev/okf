@@ -19,6 +19,7 @@
 * Updated AI Plugins
 * Updated okfit
 * Updated Core
+* Updated Profiles
 
 ## 2026-12-30
 
