@@ -16,11 +16,11 @@ sources:
     title: The mounts slice of the multi-bundle epic.
 generated:
   by: okfit/claude-code
-  at: 2026-12-30T18:44:08Z
+  at: 2026-12-31T00:55:22Z
 status: stable
 x-okfit-integrity:
   generated:
-    body: d0aab5b01dff6add
+    body: 82009e7d77755623
   verified:
     by: human:spencer
     at: 2026-12-30T19:44:47Z
@@ -53,8 +53,10 @@ checkout of a project must not silently change what the project's history says.
 
 - **`okfit bundles mount [name...]`** makes each managed checkout present: it
   clones a missing `kind = "clone"` and adds or initializes a missing
-  `kind = "submodule"`. A submodule already there stays at its pinned commit;
-  `mount` never moves a pin. A clone gets a `.git/info/exclude` entry so git
+  `kind = "submodule"`. `mount` never moves a pin. A submodule already there
+  goes forward to the pin when the project records a newer one, for example after a
+  pull. That happens only when the submodule is clean and its commit leads to the
+  pin; otherwise it stays where it is. A clone gets a `.git/info/exclude` entry so git
   ignores it. The new `.gitmodules` entry and gitlink are staged, never
   committed.
 - **`okfit bundles update [name...]`** fast-forwards each managed checkout to the
@@ -62,7 +64,7 @@ checkout of a project must not silently change what the project's history says.
   For a submodule it stages the new commit as the new pin. The user commits.
 - **okfit never commits, stages or pushes in the consumer repository.** `mount`
   and `update` run no `reset`, `clean`, `stash`, forced checkout, `commit` or
-  `push`, and stage nothing but a pin. The two commands that commit and push
+  `push`, and stage nothing but a pin and its `.gitmodules` entry. The two commands that commit and push
   are `okfit bundles submit` and `okfit bundles settle`, and only inside a
   writable checkout's own repository (see [bundles
   submit](bundles-submit-flow.md) and [bundles settle](bundles-settle-flow.md)):
@@ -83,6 +85,8 @@ checkout of a project must not silently change what the project's history says.
   private bundle gets the same result as a public clone without the mount, and
   `okfit validate` then reads what is present (see [A missing mount is not
   mounted](missing-mounts.md)).
+
+- **A new submodule has one commit of history.** okfit adds it with a depth of one and records `shallow = true` in `.gitmodules`, so every other clone of the project is as small. When the pin and the followed branch share no commit in that short history, git would call them diverged. `mount`, `update`, `submit` and `settle` then fetch the rest of the history first.
 
 ## Alternatives rejected
 

@@ -1,5 +1,21 @@
 # Log
 
+## 2026-12-31
+
+* Updated A bundle is a path, and a mount is how it gets there
+* Updated A bundle's own config governs validation and the consumer's governs presence, location, access and context
+* Updated A knowledge repository is flat, one directory per bundle, and one or several repositories are both supported
+* Updated Engine
+* Updated Git inside a mounted checkout runs untrusted and acts only on a config it can vouch for
+* Updated Knowledge repository
+* Updated Mount bundles in CI
+* Updated Tests run in tiers chosen by file name and three named lists, and e2e children run built siblings
+* Updated What daily use of the shared bundles shows we could improve
+* Updated Workspace
+* Updated mount holds a submodule's pin, update moves and stages it, and okfit never commits in the consumer repository
+* Updated okfit CLI — validate, init, context, verify, query, sync, lint, graph, stale, style
+* Updated okfit config file schema
+
 ## 2026-12-30
 
 * Updated A check is declared in core as data with an Effect run, and the engine reruns it by what it read

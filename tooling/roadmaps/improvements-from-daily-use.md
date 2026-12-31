@@ -9,10 +9,10 @@ tags:
   - docs
 generated:
   by: okfit/claude-code
-  at: 2026-12-30T22:57:08Z
+  at: 2026-12-31T00:55:22Z
 x-okfit-integrity:
   generated:
-    body: b7d1d4347255c624
+    body: df346838460f81a7
 ---
 
 # What daily use of the shared bundles shows we could improve
@@ -52,3 +52,4 @@ Add an entry when a page fits no type well, when two types fit equally, or when 
 - **No setting says which bundle a project means when none is named.** In a project that mounts several bundles and has none of its own, each command and tool call needs the name. A key such as `default` in `[bundle_set]` could give it, but it assumes that one bundle is the main one, which is only one of many shapes. A few lines in the project's `CLAUDE.md` do the job for now.
 - **A named reference cannot be a glob.** The page for the package READMEs names the folder `okfit:packages`, because it cannot name `packages/*/README.md`.
 - **Git alone shows the whole shared repository.** Git cannot record which files of a submodule to check out. A clone made without okfit, such as the one that GitHub Actions makes, has the shared repository's own tooling beside the pages.
+- **`sparse` lists each bundle by hand.** A bundle that is new in the shared repository stays out of every project until someone adds its name there. An entry cannot say "all bundles".

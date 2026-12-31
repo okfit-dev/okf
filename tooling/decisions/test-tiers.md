@@ -37,7 +37,7 @@ sources:
     title: "ci: run CLI e2e tests in their own job against a built CLI instead of tsx spawns"
 generated:
   by: okfit/claude-code
-  at: 2026-12-30T21:20:38Z
+  at: 2026-12-31T00:55:22Z
 verified:
   - by: human:spencer
     at: 2026-12-10T03:07:45Z
@@ -57,7 +57,7 @@ verified:
     at: 2026-12-27T15:41:36Z
 x-okfit-integrity:
   generated:
-    body: d741cab3b1e59be2
+    body: 93decd8c77eec352
   verified:
     by: human:spencer
     at: 2026-12-27T15:41:36Z
@@ -112,7 +112,7 @@ there, or passes without having looked. `pnpm ci:okf` is that lane's script: it 
 passed, then runs `test:bats:okf` when the tier passed, and fails when any of
 the three fails. `pnpm test:okf` runs the tier alone. Nothing scans for a new
 reader, so the list is kept by hand: running the `fast` and `e2e` tiers
-without `bundles/shared` and comparing the test counts is what finds one.[^test-tiers]
+without the submodule `okf` and comparing the test counts is what finds one.[^test-tiers]
 
 The tier holds Vitest files only. The one BATS case that reads the bundle, in
 `plugin/__test__/session-start-orientation.bats`, is tagged `okf`: `test:bats`

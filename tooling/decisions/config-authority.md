@@ -14,11 +14,11 @@ sources:
     title: The design questions this Decision answers.
 generated:
   by: okfit/claude-code
-  at: 2026-12-30T10:03:18Z
+  at: 2026-12-31T00:55:22Z
 status: stable
 x-okfit-integrity:
   generated:
-    body: 8a751da98594c5ca
+    body: 4425ed4682afd8e2
   verified:
     by: human:spencer
     at: 2026-12-30T16:15:30Z
@@ -80,7 +80,7 @@ the split has to be one rule.
   not mounted, never an error](missing-mounts.md)). The other bundles still
   validate.
 - **A checkout's own root config** is the only way to know which bundles it
-  holds. One that cannot be parsed resolves none of its bundles and is reported
+  holds. It is `okfit.toml` at the top level, or [another project config name](knowledge-repository-layout.md#decision) when there is none. One that cannot be parsed resolves none of its bundles and is reported
   as one `bundle-config-invalid` finding on the set.
 
 ## Alternatives rejected

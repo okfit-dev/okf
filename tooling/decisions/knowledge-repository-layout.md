@@ -14,11 +14,11 @@ sources:
     title: The design questions this Decision answers.
 generated:
   by: okfit/claude-code
-  at: 2026-12-30T18:44:08Z
+  at: 2026-12-31T00:55:22Z
 status: stable
 x-okfit-integrity:
   generated:
-    body: 3328c2112fd43961
+    body: 807dba8c5e295687
   verified:
     by: human:spencer
     at: 2026-12-30T19:44:47Z
@@ -41,7 +41,7 @@ verified:
 
 Git hosts grant access per repository. A bundle that must be hidden from the
 readers of another needs its own repository; bundles that share readers are
-easier to keep in one. Selecting directories from one repository saves reading,
+easier to keep in one. Selecting directories from one repository ([`sparse`](bundle-mounts.md#decision)) saves reading,
 not access.
 
 ## Decision
@@ -66,6 +66,7 @@ okf-sandbox
   (globs relative to the project root, naming the `okfit.toml` of each bundle) and `[contribute]`. With
   `discover`, `okfit validate` at the repository root validates every bundle
   without listing each one. The root config has no `[bundle]` table, so it has no bundle of its own.
+- That config can also be `.config/okfit.toml` or `.okfit.toml`, when there is no root `okfit.toml`. It then needs both `[bundle_set]` and `[contribute]`, and no `[bundle]`. A code repository can keep a `[bundle_set]` in such a file for itself, and `[contribute]` is what says that others may change the bundles. Without it okfit treats the repository as a code repository.
 - A consumer's `[checkouts.<name>]` takes the bundles a checkout's root config
   discovers, or a subset named in `bundles = [...]`. A listed name the checkout
   does not hold is not mounted: when the checkout's root config declares
@@ -90,8 +91,8 @@ okf-sandbox
 - Two bundles with the same name, or the same real directory, or one bundle
   inside another (whatever their access), are a config error that names both
   declarations (exit 64). Sibling bundles of one checkout are not nested.
-- A checkout's `[bundle_set]` and `[contribute]` are read only from `okfit.toml` at the checkout's top
-  level, and a bundle's governing config as `<bundle>/okfit.toml`, or for a code repository's own bundle from its project config. A bundle
+- A checkout's `[bundle_set]` and `[contribute]` are read only from that one config of
+  the checkout, and a bundle's governing config as `<bundle>/okfit.toml`, or for a code repository's own bundle from its project config. A bundle
   directory, a config or a nested checkout's path that goes through a link
   stored in a checkout that leaves it is not read.
 - Every path in a config, `bundle_set.discover` included, resolves against that

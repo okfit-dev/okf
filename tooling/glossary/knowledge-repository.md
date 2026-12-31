@@ -9,11 +9,11 @@ sources:
     title: A checkout's root config discovers its bundles.
 generated:
   by: okfit/claude-code
-  at: 2026-11-29T06:10:17Z
+  at: 2026-12-31T00:55:22Z
 status: draft
 x-okfit-integrity:
   generated:
-    body: b601f9291c3bd5a5
+    body: f7c92dd3ca5d8537
 ---
 
 # Knowledge repository
@@ -21,7 +21,7 @@ x-okfit-integrity:
 A **knowledge repository** holds bundles and config only. Its layout is flat: one
 directory at the top level per bundle, each with its own `okfit.toml`, and an
 optional root `okfit.toml` with `[bundle_set]` (how to find the bundles) and
-`[contribute]` (how to change it). It has no bundle of its own and no code
+`[contribute]` (how to change it). With both tables that config can be `.config/okfit.toml` or `.okfit.toml` instead. It has no bundle of its own and no code
 (see [A knowledge repository is flat](../decisions/knowledge-repository-layout.md)).
 Consumers, the code repositories that mount some of its bundles, are what activate it.
 
