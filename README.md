@@ -1,6 +1,6 @@
 # okfit-dev/okf
 
-okfit's shared [OKF](https://github.com/open-knowledge-format/open-knowledge-format) knowledge bundles. Each folder at the root with an `okfit.toml` is one bundle, and the root [`okfit.toml`](okfit.toml) discovers them. Changes merge through the merge queue.
+okfit's shared [OKF](https://github.com/open-knowledge-format/open-knowledge-format) knowledge bundles. Each folder at the root with an `okfit.toml` is one bundle, and [`.config/okfit.toml`](.config/okfit.toml) discovers them. Changes merge through the merge queue.
 
 | Bundle | What it covers |
 | --- | --- |
