@@ -9,10 +9,10 @@ tags:
   - architecture
 generated:
   by: okfit/claude-code
-  at: 2026-12-30T21:20:38Z
+  at: 2026-12-31T00:55:22Z
 x-okfit-integrity:
   generated:
-    body: c05459dc8d32d918
+    body: bf1ac8fdf2c7bb6f
   verified:
     by: human:spencer
     at: 2026-12-30T19:44:47Z
@@ -398,7 +398,7 @@ untrusted](../decisions/untrusted-checkout-git.md).
 
 ## Mounts
 
-`mounts/` makes declared checkouts present and current. `plumbing.ts` (`MountPlumbing`: `inspect`, `mount`, `update`) is the only code that runs a git command which changes a checkout; its input is plain plumbing (`MountSpec`: URL, path, kind, cone sparse selection, branch) and it knows nothing of bundles or config. Inside an existing checkout every read and write runs in the kit's untrusted mode. A skip is an outcome (`dirty`, `ahead`, `diverged`, `other-branch`, `detached`, `url-mismatch`, `not-a-repository`, `not-mounted`, `ignored-files`, `in-progress`, `local-config`, `unborn`, `no-followed-branch`, `leftover-module`) and never an error. A remote that refuses access is `unavailable` on the success channel (see [Git in a mounted checkout runs untrusted](../decisions/untrusted-checkout-git.md)). `run.ts` (`inspectCheckouts`, `mountCheckouts`, `updateCheckouts`) maps a `BundleSet`'s checkouts onto it: an `invalid` checkout gets no call, a `kind = "path"` one is inspected only, a submodule must lie in the project's working tree, and one checkout's git failure is its report's `error`. `declare.ts` (`declareCheckout`) is `okfit bundles add`'s edit: validation over the set it would make, a splice that keeps every other byte (the kit's `TomlFormat.insertTableToString`), and a confined atomic write through the kit's `AtomicFile.update` under one lock file per project (`<project config>.okfit-lock`). A config table key named `constructor`, `prototype` or `__proto__` is an ordinary own key: the kit's merge keeps it, and the engine reads name-keyed tables by own property only. `render/bundles.ts` holds `BundlesEnvelope`. See [managed checkouts](../decisions/managed-checkouts.md) and [mount pins](../decisions/mount-pins.md).
+`mounts/` makes declared checkouts present and current. `plumbing.ts` (`MountPlumbing`: `inspect`, `mount`, `update`) is the only code that runs a git command which changes a checkout; its input is plain plumbing (`MountSpec`: URL, path, kind, sparse selection, branch) and it knows nothing of bundles or config. Inside an existing checkout every read and write runs in the kit's untrusted mode. A skip is an outcome (`dirty`, `ahead`, `diverged`, `other-branch`, `detached`, `url-mismatch`, `not-a-repository`, `not-mounted`, `in-progress`, `local-config`, `unborn`, `no-followed-branch`, `leftover-module`) and never an error. A remote that refuses access is `unavailable` on the success channel (see [Git in a mounted checkout runs untrusted](../decisions/untrusted-checkout-git.md)). `history.ts` (`joinHistory`) fetches the rest of a shallow checkout's history when it is needed to compare two commits. `submit/` and `settle/` use it too. `run.ts` (`inspectCheckouts`, `mountCheckouts`, `updateCheckouts`) maps a `BundleSet`'s checkouts onto it: an `invalid` checkout gets no call, a `kind = "path"` one is inspected only, a submodule must lie in the project's working tree, and one checkout's git failure is its report's `error`. `declare.ts` (`declareCheckout`) is `okfit bundles add`'s edit: validation over the set it would make, a splice that keeps every other byte (the kit's `TomlFormat.insertTableToString`), and a confined atomic write through the kit's `AtomicFile.update` under one lock file per project (`<project config>.okfit-lock`). A config table key named `constructor`, `prototype` or `__proto__` is an ordinary own key: the kit's merge keeps it, and the engine reads name-keyed tables by own property only. `render/bundles.ts` holds `BundlesEnvelope`. See [managed checkouts](../decisions/managed-checkouts.md) and [mount pins](../decisions/mount-pins.md).
 
 `submit/` carries a checkout's knowledge edits to its repository by the flow the repository's `[contribute]` declares:
 

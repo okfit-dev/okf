@@ -9,10 +9,10 @@ tags:
   - architecture
 generated:
   by: okfit/claude-code
-  at: 2026-12-30T21:46:03Z
+  at: 2026-12-31T00:55:22Z
 x-okfit-integrity:
   generated:
-    body: f1ae5c71844ba533
+    body: 4c258ba476dbd708
   verified:
     by: human:spencer
     at: 2026-12-30T19:44:47Z
@@ -65,7 +65,7 @@ okfit's monorepo root holds the eight `@okfit` packages under `packages/*` (`cor
   `test-sequencer.ts`) and the e2e children's resolve hook
   (`built-siblings.mjs`, `e2e-siblings.mjs`); see [Tests run in
   tiers](../decisions/test-tiers.md).
-- `bundles/shared/` -- the mounted clone of `okfit-dev/okf`, which holds these pages. Git ignores it, and `pnpm exec okfit bundles mount` makes it. The [style rules](../glossary/style-rule.md) of the pages are there too, in `bundles/tooling/style.ts`: a plugin named `house`, whose style `docs` extends okfit's `plain`.
+- `okf/` -- the submodule of `okfit-dev/okf`, which holds these pages in `okf/tooling`, beside the bundles of okfit's other repositories. `pnpm exec okfit bundles mount` gets it, with only the files that `sparse` in `.config/okfit.toml` lists. The [style rules](../glossary/style-rule.md) of the pages are there too, in `okf/tooling/style.ts`: a plugin named `house`, whose style `docs` extends okfit's `plain`.
 - `layers.json` -- the intended package-dependency layering (`plugin` → `cli`/`mcp`/`lsp` → `engine` → `profiles` → `sdk` → `core`), checked against the real package manifest graph by `packages/plugin/__test__/e2e/workspaceLayering.e2e.test.ts` through `@effected/workspaces/testing`'s `WorkspaceLayering`/ `LayerPolicy` -- see [okfit's front ends build on @effected/{engine,cli,mcp} rather than hand-rolled equivalents](../decisions/effected-kit-adoption.md).
 
 ## Rules

@@ -13,11 +13,11 @@ sources:
     title: The design questions this Decision answers.
 generated:
   by: okfit/claude-code
-  at: 2026-11-30T02:54:54Z
+  at: 2026-12-31T00:55:22Z
 status: stable
 x-okfit-integrity:
   generated:
-    body: 7ca8493a025c324c
+    body: 98a31f3a1b1aa6b5
   verified:
     by: human:spencer
     at: 2026-12-23T03:55:33Z
@@ -48,7 +48,8 @@ the engine's business, so every way of placing a directory works:
 - **A git submodule** is the mount okfit creates by default: plain git
   that people, agents, GitHub and Renovate understand, a full repository at the
   mount so branch, commit and pull request work from inside it, and a pin that
-  gives CI a reproducible read.
+  gives CI a reproducible read. A pull request also carries the pages it was
+  written against.
 - **An ignored clone** is the mount for a private bundle in a public
   repository. It leaves no pin and no `.gitmodules` entry naming the private
   repository. It is declared only in the local config file (see [The local
@@ -57,6 +58,12 @@ the engine's business, so every way of placing a directory works:
   bundle at a path.
 
 A **copied snapshot** (subtree, vendoring) is rejected.
+
+**A mount can show a part of the repository.** `sparse` in the `[checkouts.<name>]` table names the files and directories to check out, and everything else stays out of the working tree. With `path = "okf"` and `sparse = ["tooling", "website"]` the project has `okf/tooling` and `okf/website`. The shared repository's own tooling and its `CLAUDE.md` do not show, so an agent does not take that file for instructions of this project.
+
+- An entry is a plain path, not a pattern. The repository's okfit config always comes along, because its bundles are found through it.
+- `sparse` chooses files, and `bundles` chooses bundles. Neither sets the other.
+- Git does not record the selection. A clone made without okfit holds every file until `okfit bundles mount` runs.
 
 The engine reads paths only. A `[checkouts.<name>]` table states where a
 repository is and what kind of mount it is: `kind` is `submodule`, `clone` or

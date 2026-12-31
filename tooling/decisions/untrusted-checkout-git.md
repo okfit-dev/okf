@@ -20,11 +20,11 @@ sources:
     title: repositoryTrustFor, the one place a bundle's placement grants the consumer's trust or seals a checkout.
 generated:
   by: okfit/claude-code
-  at: 2026-12-30T18:44:08Z
+  at: 2026-12-31T00:55:22Z
 status: stable
 x-okfit-integrity:
   generated:
-    body: 75318a5ef89d3c0b
+    body: af94d4236bbbd8a8
   verified:
     by: human:spencer
     at: 2026-12-30T19:44:47Z
@@ -124,6 +124,7 @@ one resolver replaced them.
     runs the filters the repository's config names.
   - The mount commands' own look at a checkout (`okfit bundles`) stays strict.
   - Whether the plugins that repository's bundles declare may run is [another question](declared-plugins.md#what-still-keeps-a-plugin-from-running), with its own key.
+- **A checkout is read as its own directory says.** In a hook, git sets variables such as `GIT_DIR` and `GIT_INDEX_FILE` that name the project's repository. okfit removes them for every git command in a declared checkout, of any kind. Without that, a pre-commit `okfit sync --staged` would read the project's config for the checkout and stage the checkout's files in the project's commit. In the project's own repository they stay, because the hook's index holds what is being committed.
 - **A local address is refused before anything is written.** A checkout okfit
   would clone, initialize or add from a local path or `file://` URL would name
   it as `remote.origin.url`, which the strict mode refuses, so `bundles mount`
@@ -209,7 +210,9 @@ one resolver replaced them.
 - **No descent.** okfit passes no recursion to fetch or submodule update, so it
   never runs a mounted repository's own nested submodules, and a nested
   submodule's changes never make the checkout look dirty. A leftover
-  `.git/modules/<name>` is skipped, never initialized over.
+  `.git/modules/<name>` is skipped, never initialized over. In a linked worktree that
+  is the directory under the worktree's own git directory, so a submodule of the
+  main checkout does not stop a mount in a second worktree.
 
 ## Alternatives rejected
 

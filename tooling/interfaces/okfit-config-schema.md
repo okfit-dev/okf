@@ -7,7 +7,7 @@ resource: okfit:packages/core/src/OkfitConfig.ts
 status: stable
 generated:
   by: okfit/claude-code
-  at: 2026-12-30T20:50:41Z
+  at: 2026-12-31T00:55:22Z
 tags:
   - architecture
 verified:
@@ -75,7 +75,7 @@ verified:
     at: 2026-12-30T19:44:47Z
 x-okfit-integrity:
   generated:
-    body: fc21787801114a71
+    body: fb4666b02221d992
   verified:
     by: human:spencer
     at: 2026-12-30T19:44:47Z
@@ -164,7 +164,7 @@ resolves against that config's project root.
 | `[bundle] access` | `"read"`, the only value: the bundle whose root holds this `okfit.toml` is read-only wherever another project mounts it, whatever that project says, and so is any directory inside it that such a project declares as a bundle. Absent means no ceiling. It does not hold the repository the bundle lives in ([the rule](../decisions/bundle-access.md#a-bundles-own-ceiling)). It is read from the mounted copy's working tree. In a user-level config, a local file or a config whose bundle is at another path it does nothing and is `config-misplaced-key`. |
 | `[bundle_set] discover` | Globs, relative to the project root (for a config at `.config/okfit.toml`, the directory that holds `.config`, not `.config` itself), naming the `okfit.toml` of each bundle the repository holds. |
 | `[bundles.<name>]` | A bundle declared directly: `path`, optional `access`, optional `private` (default `false`; see [below](#private-bundles)). Every bundle other than `[bundle]` carries its own `okfit.toml`. |
-| `[checkouts.<name>]` | A repository present here: `repo`, `path`, optional `kind` (`submodule`, `clone` or `path`; default `path`), `url` (where to fetch from), `bundles` (which of its bundles to take; default every one its root config discovers, and a code repository's own), `access` (default `read`), `trusted` (default `false`: whether the plugins that a bundle in it declares may run), `private` (default `false`: `true` makes every bundle in it [private](#private-bundles)), `purpose`, `layout`, `start_here`. |
+| `[checkouts.<name>]` | A repository present here: `repo`, `path`, optional `kind` (`submodule`, `clone` or `path`; default `path`), `url` (where to fetch from), `bundles` (which of its bundles to take; default every one its root config discovers, and a code repository's own), `sparse` (the files and directories to check out; [below](#sparse)), `access` (default `read`), `trusted` (default `false`: whether the plugins that a bundle in it declares may run), `private` (default `false`: `true` makes every bundle in it [private](#private-bundles)), `purpose`, `layout`, `start_here`. |
 | `[plugins.<name>]` | A plugin the bundle takes types, tags, styles, codes, checks or its profile from; see [below](#pluginsname). |
 | `load_plugins` | `false` keeps every declared plugin off. Absent means they load. See [below](#load_plugins). |
 | `[references.<name>]` | What `<name>:` means in this bundle: `repo`, and an optional `path`, a relative directory inside that repository (no leading `/`, drive letter, backslash, `.` or `..` segment). |
@@ -187,9 +187,26 @@ Which file each belongs in:
 | The consumer's config (committed) | `repo`, `[bundle]`, `[bundles]`, `[checkouts]` (`trusted` included), `[bundle_set]` (a knowledge repository also keeps it in its root config), `[submit]`, `[settle]`, `[plugins]`, `load_plugins` |
 | The local file (ignored) | any key, `[submit]` and `[settle]` included; typically a checkout or bundle private to one machine |
 | A mounted bundle's own `okfit.toml` | `[bundle]` (`path = "."`, `profile`, `non_concepts`, `access`, `style`), `[lint]`, `[markdown]`, `[overrides]`, `[types]`, `[tags]`, `[actors]`, `[lifecycle]`, `[concepts]`, `[references]`, `[plugins]`, `load_plugins = false` |
-| A knowledge repository's root `okfit.toml` | `[bundle_set]`, `[contribute]` |
+| A knowledge repository's root `okfit.toml` (or `.config/okfit.toml`, `.okfit.toml`) | `[bundle_set]`, `[contribute]` |
 
 `bundles`, `checkouts`, `repo`, `submit` and `settle` in a mounted bundle's own config, and `bundle_set` and `contribute` outside a knowledge repository's root config, are ignored, as are `[markdown] files`, `exclude` and `custom_rules` in any config but the project's own and its local file, with `config-misplaced-key` ([which config governs](../decisions/config-authority.md)). The default `bundle.path` of `okf` applies only when the config declares no `[bundles]`, no `[checkouts]` and no `[bundle_set]`, so a knowledge repository's root config has no bundle of its own. A bundle's access is the narrowest of its `[bundles.<name>]` `access` (default `read-write`) and the `access` of every `[checkouts.<name>]` (default `read`) whose real directory contains the bundle, however its path is spelled, and `read` when the bundle's own config says so under `[bundle]`; the own `[bundle]` is read-write only when no checkout contains it ([Access is read or read-write](../decisions/bundle-access.md)).
+
+### sparse
+
+`sparse` in `[checkouts.<name>]` lists the files and directories of the repository to check out, relative to its root. Everything else in it stays out of the working tree.
+
+```toml
+[checkouts.shared]
+repo = "acme/shared"
+kind = "submodule"
+path = "okf"
+sparse = ["tooling", "website"]
+```
+
+- An entry is a plain path. A pattern, an absolute path, a backslash and a `.` or `..` segment are refused, and so is an empty list.
+- The repository's okfit config (`okfit.toml`, `.okfit.toml` or `.config/okfit.toml`) always comes along.
+- It holds for a checkout okfit manages (`submodule` or `clone`). `okfit bundles mount` applies it, also to a checkout that is already there.
+- It chooses files. `bundles` chooses which bundles to take, and changes no files.
 
 ### Private bundles
 
@@ -199,7 +216,7 @@ entry declared the bundle. Any `true` wins: `false` in another entry, in the loc
 config does not undo it, and the local file may add it. `[bundle]` has no such key. The key changes no access and hides
 nothing from an agent; `private-concept-named` is what reads it.
 
-A checkout's `[bundle_set]` and `[contribute]` are read only from `okfit.toml` at the checkout's top level, and a mounted bundle's governing config is `<bundle>/okfit.toml`. A checkout of a code repository also gives [the bundle that repository has at home](../decisions/config-authority.md). Its project config, the first of `.okfit.toml`, `okfit.toml` and `.config/okfit.toml`, names and governs that bundle. The bundle is always read-only here, so `access = "read-write"` on such a checkout does not reach it and is `config-misplaced-key`. A checkout is another repository's content, held by one rule: a symbolic link that physically lives inside a declared checkout may not lead outside that checkout, and a symbolic link that lives anywhere else belongs to the consumer and is followed. A bundle directory, an `okfit.toml` or a nested `[checkouts.<name>] path` that goes through such a link is not read, and the bundle (or the nested checkout) is `invalid` ([a bundle's project root is its own](../decisions/per-bundle-project-root.md)).
+A checkout's `[bundle_set]` and `[contribute]` are read from `okfit.toml` at the checkout's top level. When there is none, `.okfit.toml` or `.config/okfit.toml` gives them, if it has both tables and no `[bundle]` ([why](../decisions/knowledge-repository-layout.md#decision)). A mounted bundle's governing config is `<bundle>/okfit.toml`. A checkout of a code repository also gives [the bundle that repository has at home](../decisions/config-authority.md). Its project config, the first of `.okfit.toml`, `okfit.toml` and `.config/okfit.toml`, names and governs that bundle. The bundle is always read-only here, so `access = "read-write"` on such a checkout does not reach it and is `config-misplaced-key`. A checkout is another repository's content, held by one rule: a symbolic link that physically lives inside a declared checkout may not lead outside that checkout, and a symbolic link that lives anywhere else belongs to the consumer and is followed. A bundle directory, an `okfit.toml` or a nested `[checkouts.<name>] path` that goes through such a link is not read, and the bundle (or the nested checkout) is `invalid` ([a bundle's project root is its own](../decisions/per-bundle-project-root.md)).
 
 ## `[plugins.<name>]`
 
