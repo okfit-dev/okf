@@ -7,10 +7,10 @@ tags:
   - architecture
 generated:
   by: okfit/claude-code
-  at: 2026-12-30T21:20:38Z
+  at: 2026-12-31T02:53:21Z
 x-okfit-integrity:
   generated:
-    body: 519ef82f6aa4d39c
+    body: 096d6b6f221b9d66
 ---
 
 # okfit
@@ -70,9 +70,6 @@ the [bundle set](glossary/bundle-set.md) glossary term.
 
 Phase 1 deliberately excludes:
 
-- Listing the Claude Code plugin in the `spencerbeggs/bot` marketplace
-  (`plugin/CLAUDE.md:3-10`) -- deferred until phase 1 is dogfooded,
-  which is what this bundle is for.
 - A GitHub Action -- later; it becomes its own repository.
 - Fetching or updating a mounted bundle, writing to one through a pull request,
   and finer access rules than read and read-write -- later slices of the

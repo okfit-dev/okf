@@ -9,10 +9,10 @@ tags:
   - architecture
 generated:
   by: okfit/claude-code
-  at: 2026-12-30T21:20:38Z
+  at: 2026-12-31T02:53:21Z
 x-okfit-integrity:
   generated:
-    body: 9c0ecea9f07a2a7c
+    body: ddfb4ee47c81cce2
   verified:
     by: human:spencer
     at: 2026-12-30T19:44:47Z
@@ -57,8 +57,8 @@ It is the private workspace package `@okfit/ai-plugins`, release-only:
 `plugin/builds/copilot/plugin.json`; tags (`@okfit/ai-plugins@<version>`,
 renamed from `@okfit/claude-code-plugin@<version>` for every release
 0.1.0-0.9.0) are cut and nothing publishes to npm; distribution is
-through the `spencerbeggs/bot` marketplace, not yet listed
-(`plugin/CLAUDE.md:3-10`). `layers.json` lists it under `tooling`.
+through the `okfit-dev/skills` marketplace, which a release updates
+(`plugin/CLAUDE.md:3-10`, `.github/workflows/skills-marketplace.yml`). `layers.json` lists it under `tooling`.
 
 ## Layout
 
