@@ -1,4 +1,4 @@
-#:schema https://raw.githubusercontent.com/spencerbeggs/okfit/main/schemas/1.0/config.json
+#:schema https://raw.githubusercontent.com/okfit-dev/okfit/main/schemas/1.0/config.json
 
 [bundle]
 path = "."
