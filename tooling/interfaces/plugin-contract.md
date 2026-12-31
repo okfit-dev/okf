@@ -17,10 +17,10 @@ sources:
     title: Where a module may be, and the bounds of a load.
 generated:
   by: okfit/claude-code
-  at: 2026-12-30T20:50:41Z
+  at: 2026-12-31T02:39:59Z
 x-okfit-integrity:
   generated:
-    body: 32152a5c3b3773d7
+    body: 75aa2aaa587f0aca
   verified:
     by: human:spencer
     at: 2026-12-30T19:44:47Z
@@ -91,7 +91,7 @@ A path in `layout` or a preset is relative and stays inside the bundle (`Plugin.
 
 ## Writing styles
 
-A plugin holds writing rules as data: `style_rules` has the rules, `style_groups` the groups they are in, and `styles` the lists of rules a bundle can select ([why](../decisions/style-rules-are-plugin-data.md)). Each is a table by name. A name starts with a lowercase letter and has at most 64 lowercase letters, digits and hyphens, and a style may not be named `none`.
+A plugin holds style rules as data: `style_rules` has the rules, `style_groups` the groups they are in, and `styles` the lists of rules a bundle can select ([why](../decisions/style-rules-are-plugin-data.md)). Each is a table by name. A name starts with a lowercase letter and has at most 64 lowercase letters, digits and hyphens, and a style may not be named `none`.
 
 One of the plugin's own names is written bare: `sign-in`. A name of okfit's plugin or of another declared plugin is written `<plugin>/<name>`: `okfit/to`.
 
@@ -227,6 +227,6 @@ Each of these is a core lint code with a `[lint]` key that no profile can defaul
 Two codes are for plugins that did load:
 
 - `plugin-definition-clash` (default `warn`): two define the same type or tag, and it says whose is used.
-- `plugin-style-invalid` (default `warn`): the writing rules or styles do not fit together, such as a style that names a rule which does not exist. It names the plugin and [what is wrong](okfit-config-schema.md#plugin-style-invalid). The rest of the plugin works, and a style that the mistake reaches checks nothing.
+- `plugin-style-invalid` (default `warn`): the style rules or writing styles do not fit together, such as a style that names a rule which does not exist. It names the plugin and [what is wrong](okfit-config-schema.md#plugin-style-invalid). The rest of the plugin works, and a style that the mistake reaches checks nothing.
 
 While a declared plugin is not loaded, no type, tag or code of the bundle is called unknown. A bundle whose profile is of that plugin validates against the defaults. `okfit context` lists every declared plugin with its state, `loaded`, `retained` or `refused`, and the reason.

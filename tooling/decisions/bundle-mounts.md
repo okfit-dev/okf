@@ -13,11 +13,11 @@ sources:
     title: The design questions this Decision answers.
 generated:
   by: okfit/claude-code
-  at: 2026-12-31T00:55:22Z
+  at: 2026-12-31T02:39:59Z
 status: stable
 x-okfit-integrity:
   generated:
-    body: 98a31f3a1b1aa6b5
+    body: 8f14d71e8979d418
   verified:
     by: human:spencer
     at: 2026-12-23T03:55:33Z
@@ -59,7 +59,7 @@ the engine's business, so every way of placing a directory works:
 
 A **copied snapshot** (subtree, vendoring) is rejected.
 
-**A mount can show a part of the repository.** `sparse` in the `[checkouts.<name>]` table names the files and directories to check out, and everything else stays out of the working tree. With `path = "okf"` and `sparse = ["tooling", "website"]` the project has `okf/tooling` and `okf/website`. The shared repository's own tooling and its `CLAUDE.md` do not show, so an agent does not take that file for instructions of this project.
+**A mount can show a part of the repository.** `sparse` in the `[checkouts.<name>]` table names the files and directories to check out, and everything else stays out of the working tree. With `path = "okf"` and `sparse = ["tooling", "website"]` the project has `okf/tooling` and `okf/website`. The knowledge repository's own tooling and its `CLAUDE.md` do not show, so an agent does not take that file for instructions of this project.
 
 - An entry is a plain path, not a pattern. The repository's okfit config always comes along, because its bundles are found through it.
 - `sparse` chooses files, and `bundles` chooses bundles. Neither sets the other.
