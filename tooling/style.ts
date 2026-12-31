@@ -742,6 +742,35 @@ const okf = {
 		replaces: all("advise", "field", "property", "attribute"),
 		examples: [{ bad: "Add the `tags` property to the frontmatter.", good: "Add the `tags` key to the frontmatter." }],
 	}),
+	"knowledge-repository": preferred("knowledge repository", {
+		group: "okf-terms",
+		part: "noun",
+		meaning: "A repository that holds bundles and config only, which other repositories mount.",
+		guidance: "Write the Glossary's term, and not a word for how one project uses the repository.",
+		why: "One name for one thing lets a reader find its rules.",
+		replaces: all("report", "shared repository", "shared repositories"),
+		patterns: [{ find: possessive("shared repository"), say: 'write "knowledge repository"' }],
+		examples: [
+			{
+				bad: "Open a pull request in the shared repository.",
+				good: "Open a pull request in the knowledge repository.",
+			},
+			{ bad: "Two shared repositories are mounted.", good: "Two knowledge repositories are mounted." },
+			{ bad: "Run the shared repository's linter.", good: "Run the linter of the knowledge repository." },
+		],
+	}),
+	"style-rule": preferred("style rule", {
+		group: "okf-terms",
+		part: "noun",
+		meaning: "A rule of a plugin about how the prose of a bundle is written.",
+		guidance: 'Write "style rule" for one rule, and "writing style" for a choice of rules.',
+		why: "The two words name two things, and a mix of them names neither.",
+		replaces: all("report", "writing rule", "writing rules"),
+		examples: [
+			{ bad: "The plugin has a writing rule for this word.", good: "The plugin has a style rule for this word." },
+			{ bad: "A style selects writing rules.", good: "A style selects style rules." },
+		],
+	}),
 };
 
 const style_rules = { ...spelling, ...verbs, ...words, ...okf };

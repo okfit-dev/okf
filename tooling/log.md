@@ -15,6 +15,7 @@
 * Updated mount holds a submodule's pin, update moves and stages it, and okfit never commits in the consumer repository
 * Updated okfit CLI — validate, init, context, verify, query, sync, lint, graph, stale, style
 * Updated okfit config file schema
+* Updated The plugin contract
 
 ## 2026-12-30
 

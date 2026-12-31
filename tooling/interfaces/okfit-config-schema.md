@@ -7,7 +7,7 @@ resource: okfit:packages/core/src/OkfitConfig.ts
 status: stable
 generated:
   by: okfit/claude-code
-  at: 2026-12-31T00:55:22Z
+  at: 2026-12-31T02:39:59Z
 tags:
   - architecture
 verified:
@@ -75,7 +75,7 @@ verified:
     at: 2026-12-30T19:44:47Z
 x-okfit-integrity:
   generated:
-    body: fb4666b02221d992
+    body: 9fb5944021097626
   verified:
     by: human:spencer
     at: 2026-12-30T19:44:47Z
@@ -647,7 +647,7 @@ None of the three has a fix.
 
 ### plugin-style-invalid
 
-`plugin_style_invalid` (default `warn`, never a profile's to default) reports a mistake in the writing rules or styles of a plugin that did load. It is one line on the config that declares the plugin, at the level that the bundle's own config gives. These are the mistakes:
+`plugin_style_invalid` (default `warn`, never a profile's to default) reports a mistake in the style rules or writing styles of a plugin that did load. It is one line on the config that declares the plugin, at the level that the bundle's own config gives. These are the mistakes:
 
 - a rule, a group or a style that is named and does not exist;
 - styles that extend each other in a circle, or a style that extends itself;
