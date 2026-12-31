@@ -7,7 +7,7 @@ resource: okfit:packages/core/src/OkfitConfig.ts
 status: stable
 generated:
   by: okfit/claude-code
-  at: 2026-12-31T02:39:59Z
+  at: 2026-12-31T16:25:00Z
 tags:
   - architecture
 verified:
@@ -75,7 +75,7 @@ verified:
     at: 2026-12-30T19:44:47Z
 x-okfit-integrity:
   generated:
-    body: 9fb5944021097626
+    body: b9b395621b9b6290
   verified:
     by: human:spencer
     at: 2026-12-30T19:44:47Z
@@ -637,8 +637,8 @@ Each message ends with the id of the rule: `"in order to": write "to" (okfit/to)
 
 What is read:
 
-- Paragraphs, list items and, for `style-avoid`, headings. Tables, blockquotes, footnote definitions, images, code blocks and files that are no concept are not judged.
-- `style-avoid` finds a spelling as whole words in any letter case, unless the rule asks for exact case. It finds one over markup and line endings, but never in a code span or a path.
+- Paragraphs, list items and, for `style-avoid`, headings and the `title` and `description` of the frontmatter. Tables, blockquotes, footnote definitions, images, code blocks and files that are no concept are not judged.
+- `style-avoid` finds a spelling as whole words in any letter case, unless the rule asks for exact case. It finds one over markup and line endings, but never in a code span or a path. In a `title` or a `description` that YAML folds or escapes, the finding points at the whole value.
 - `style-sentence-length` counts a code span, a path and a hyphenated compound as one word each. A sentence does not end at an abbreviation (`e.g.`, `Dr.`), an initial, a version, a decimal or a file name.
 - A text in parentheses that stands at the start of a sentence or after a space counts as one word of that sentence. It is measured on its own, and its finding starts with `Aside has`.
 - `style-paragraph-length` measures plain paragraphs only, and no list item.
