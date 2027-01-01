@@ -9,10 +9,10 @@ tags:
   - architecture
 generated:
   by: okfit/claude-code
-  at: 2026-12-31T00:55:22Z
+  at: 2027-01-01T22:53:28Z
 x-okfit-integrity:
   generated:
-    body: bf1ac8fdf2c7bb6f
+    body: 05bf21aa679f20d1
   verified:
     by: human:spencer
     at: 2026-12-30T19:44:47Z
@@ -251,7 +251,7 @@ Read-only git inside a bundle's repository runs in `@effected/git`'s untrusted m
 
 `validate/neededBundles.ts#neededBundles` decides what a run loads, for `runSet` and for the engine's set step alike: the bundles to validate and every present bundle that one of their declared reference roots overlaps, as written or by real path. The references of a referenced bundle are not followed. `validate/runSet.ts#runSet` (`lint` and the submit tree check) gives its set to one fresh engine as a folder (`FolderInput.given`) and validates the selected present bundles in one event, which reads each needed bundle once. It answers the folder's `setRun`, with each entry's own findings and the set-level ones. A needed bundle that cannot be read fails the run, and any other bundle is not read. `validate/references.ts#loadSet` still loads every present bundle or fails whole, for `runSetGraph` and the front ends' whole-set reads; `loadEach` beside it loads each present bundle on its own and answers per bundle, with the bundle or its load error. `validate/references.ts` holds `resolveReference` (the four outcomes, with the lexical check before any disk access and `confinedReal` after), `referenceValues` (the one enumeration of values that may be references) and `referenceFindings`, the body of the `references` check. `graph/runSet.ts#runSetGraph` builds each bundle's graph and the cross-bundle edges (`reference` and `sibling`). `render/set.ts#collectSet` flattens a set run into findings that name their bundle, the `bundles` array and the concept total. `describeBundle` is one `bundles` entry, `setEnvelope` the JSON envelope of a set run and `setLevelFindings` the findings of the set itself, all shared by the CLI and the MCP server. `render/bundleRows.ts#bundleRows` answers one row per declared bundle, present or not (the shared fields, whether it is the project's own, its purpose, description and concept count), as raw text each front end cleans. The MCP server's `list_bundles` and the language server's `okfit/bundles` both answer from it. `render/stale.ts#staleSetReport` is the stale envelope of a set run. `render/plainLine.ts` exports `plainLine` and `stripHidden`, the one sanitizer for untrusted text. The envelope builders in `render/` take the optional `bundles`, `config_sources`, `cross_edges` and `by_bundle` keys. `init/gitignore.ts#ensureLocalConfigIgnored` is `init`'s `.gitignore` step. `confinement.ts#classifyLink` words a refused link ([A refused link is classified by the file's whole real path](../decisions/refused-link-classes.md)). `referenceValues` takes the concepts to read as an optional third argument.
 
-An unknown profile name is warned about once per resolution, however many bundles name it.
+An unknown profile name is warned about once per resolution, however many bundles name it. A bare name that a declared plugin has a profile of gets a finding with the full name to write, and no warning. A bundle that does not declare that plugin is still warned about the name.
 
 `render/bundleRows.ts#bundleRows` gives one row for each bundle of the set. The row of a present bundle that fails to load carries `error`, the reason.
 
