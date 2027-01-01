@@ -7,7 +7,7 @@ resource: okfit:plugin/pluginfinity.config.ts
 status: stable
 generated:
   by: okfit/claude-code
-  at: 2027-01-01T01:11:51Z
+  at: 2027-01-01T03:11:22Z
 tags:
   - architecture
 verified:
@@ -67,7 +67,7 @@ verified:
     at: 2026-12-30T19:44:47Z
 x-okfit-integrity:
   generated:
-    body: b4be73c0b6b500ac
+    body: a0fd4a7518440333
   verified:
     by: human:spencer
     at: 2026-12-30T19:44:47Z
@@ -127,7 +127,7 @@ checkouts, declared bundles, types, index, tags):
    and sections, which the tool leaves out of its answer unless the call names the type); to read, prefer `list_concepts`, `get_concept` and
    `concept_neighbors` over opening files, with a clause that a project with several
    bundles calls `list_bundles` first and passes `bundle`, and `okf://index` as the
-   bundle's map; after editing, `validate_bundle`; `stale_report` for what needs
+   bundle's map; after editing, `okfit sync`, which writes `index.md` and `log.md` (an agent never edits them), then `validate_bundle`; `stale_report` for what needs
    re-verifying, and only a human verifies. Each of those steps also names the CLI command that stands in for its tool (`okfit context --format json`, `okfit query list|get|neighbors`, `okfit validate`, `okfit stale`), because a subagent with a `tools:` list reaches only the MCP tools the list names. It names the server (`mcp`) once and
    gives this host's spelling of a tool name, read from the pluginfinity hook
    library's `hook_tool_prefix` (Claude Code `mcp__plugin_okfit_mcp__<tool>`,
@@ -140,7 +140,7 @@ checkouts, declared bundles, types, index, tags):
    a `bundle` after `list_bundles`, and the CLI works too. The block's commands are the CLI's:
    `okfit context --bundle <name> --format json` for a bundle's vocabulary,
    `okfit query list`, `okfit query get <id>`, `okfit query neighbors <id>` to
-   read, `okfit validate` after editing, `--bundle <name>` to pick one of
+   read, `okfit sync` and then `okfit validate` after editing, `--bundle <name>` to pick one of
    several bundles. Apart from `list_bundles` in that header, no MCP tool name appears there. The CLI block
    is also printed when the project has a bundle of its own whose path the hook finds
    unusable (the read tools refuse it), with one of three sentences: the directory
