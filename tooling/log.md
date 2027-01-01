@@ -8,6 +8,7 @@
 * Updated The software-project vocabulary grows from what migrations could not express
 * Updated okfit config file schema
 * Updated okfit-mcp — MCP tool and resource contract
+* Updated okfit CLI — validate, init, context, verify, query, sync, lint, graph, stale, style
 
 ## 2026-12-31
 
