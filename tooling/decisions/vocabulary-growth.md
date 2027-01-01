@@ -7,7 +7,7 @@ tags:
   - dx
 generated:
   by: okfit/claude-code
-  at: 2026-12-30T18:44:08Z
+  at: 2027-01-01T01:11:51Z
 status: stable
 verified:
   - by: human:spencer
@@ -22,7 +22,7 @@ verified:
     at: 2026-12-30T19:44:47Z
 x-okfit-integrity:
   generated:
-    body: 32cbe371ac5c6cb9
+    body: c7dfe695a3428c97
   verified:
     by: human:spencer
     at: 2026-12-30T19:44:47Z
@@ -118,7 +118,8 @@ extensions:
   `required`, `require_verified`, and `fields` with their enum values
   ([#33](https://github.com/okfit-dev/okfit/issues/33)), so an agent
   learns what a valid concept needs before writing one instead of from a
-  lint error afterwards.
+  lint error afterwards. `describe_vocabulary` gives a type's `fields` only when
+  the call names the type in `types`.
 - Later rounds extend the same vocabulary: [round two](profiles-vocabulary-round-two.md),
   [round three](profiles-vocabulary-round-three.md), and
   [round four](profiles-vocabulary-round-four.md) (Flow, Fixture, the

@@ -1,5 +1,14 @@
 # Log
 
+## 2027-01-01
+
+* Updated A check is declared in core as data with an Effect run, and the engine reruns it by what it read
+* Updated Agent plugin hooks contract
+* Updated MCP
+* Updated The software-project vocabulary grows from what migrations could not express
+* Updated okfit config file schema
+* Updated okfit-mcp — MCP tool and resource contract
+
 ## 2026-12-31
 
 * Updated A bundle is a path, and a mount is how it gets there

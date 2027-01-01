@@ -7,10 +7,10 @@ resource: okfit:packages/mcp
 x-okfit-kind: package
 generated:
   by: okfit/claude-code
-  at: 2026-12-30T21:20:38Z
+  at: 2027-01-01T01:11:51Z
 x-okfit-integrity:
   generated:
-    body: 43edf9fce4c9a589
+    body: 417b6e223b13a905
   verified:
     by: human:spencer
     at: 2026-12-30T19:44:47Z
@@ -44,9 +44,9 @@ verified:
 `@okfit/core` and the engine's bundle set: `list_bundles`, `list_concepts`, `get_concept`, `concept_neighbors`,
 `stale_report`, `validate_bundle`, `lint_text`, `describe_vocabulary` and the write tools `apply_migration_fixes`, `apply_lint_fixes` and `apply_generated_stamps` — see
 `interfaces/okfit-mcp.md` for the exact contract. It gives agents
-structured access to an OKF bundle (`packages/mcp/README.md:3`). `describe_vocabulary` also returns the
-resolved profile's `docs_presets`, the `checks` that profile runs with their status and the
-`config_states` of the config files it read, computed from the registry and the config with no engine. For the
+structured access to an OKF bundle (`packages/mcp/README.md:3`). `describe_vocabulary` answers in brief, and gives a type in full when `types` names it. It also returns the
+`config_states` of the config files it read and, when `include` names them, the
+resolved profile's `docs_presets` and the `checks` that profile runs with their status, computed from the registry and the config with no engine. For the
 `generated-at-drift` lint's fallback tier (a concept with no recorded
 `x-okfit-integrity.generated.body` or a legacy `generated.body_sha256`), `validate_bundle` still spawns read-only `git
 log`/`git show` through its `Git`/`GitHistory` dependencies — the server's
