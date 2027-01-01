@@ -7,7 +7,7 @@ resource: okfit:plugin/pluginfinity.config.ts
 status: stable
 generated:
   by: okfit/claude-code
-  at: 2027-01-01T03:11:22Z
+  at: 2027-01-01T22:09:35Z
 tags:
   - architecture
 verified:
@@ -67,7 +67,7 @@ verified:
     at: 2026-12-30T19:44:47Z
 x-okfit-integrity:
   generated:
-    body: a0fd4a7518440333
+    body: 70dfaa7b32c980f2
   verified:
     by: human:spencer
     at: 2026-12-30T19:44:47Z
@@ -128,7 +128,7 @@ checkouts, declared bundles, types, index, tags):
    `concept_neighbors` over opening files, with a clause that a project with several
    bundles calls `list_bundles` first and passes `bundle`, and `okf://index` as the
    bundle's map; after editing, `okfit sync`, which writes `index.md` and `log.md` (an agent never edits them), then `validate_bundle`; `stale_report` for what needs
-   re-verifying, and only a human verifies. Each of those steps also names the CLI command that stands in for its tool (`okfit context --format json`, `okfit query list|get|neighbors`, `okfit validate`, `okfit stale`), because a subagent with a `tools:` list reaches only the MCP tools the list names. It names the server (`mcp`) once and
+   re-verifying, and only a human verifies. Each of those steps also names the CLI command that stands in for its tool (`okfit context --type <Type>`, `okfit query list|get|neighbors`, `okfit validate`, `okfit stale`), because a subagent with a `tools:` list reaches only the MCP tools the list names. It names the server (`mcp`) once and
    gives this host's spelling of a tool name, read from the pluginfinity hook
    library's `hook_tool_prefix` (Claude Code `mcp__plugin_okfit_mcp__<tool>`,
    Copilot `mcp-<tool>`), so the sentence is true on both builds, and says the
@@ -138,7 +138,7 @@ checkouts, declared bundles, types, index, tags):
    own bundle that is `invalid`) it prints the CLI block, and its header says the
    project has no usable bundle of its own, so a call names one: the MCP tools take
    a `bundle` after `list_bundles`, and the CLI works too. The block's commands are the CLI's:
-   `okfit context --bundle <name> --format json` for a bundle's vocabulary,
+   `okfit context --bundle <name>` for a bundle's types, then the same with `--type <Type>` for one of them,
    `okfit query list`, `okfit query get <id>`, `okfit query neighbors <id>` to
    read, `okfit sync` and then `okfit validate` after editing, `--bundle <name>` to pick one of
    several bundles. Apart from `list_bundles` in that header, no MCP tool name appears there. The CLI block
