@@ -7,7 +7,7 @@ resource: okfit:packages/cli/README.md
 status: stable
 generated:
   by: okfit/claude-code
-  at: 2026-12-31T02:18:19Z
+  at: 2027-01-01T06:27:40Z
 tags:
   - architecture
 verified:
@@ -101,7 +101,7 @@ verified:
     at: 2026-12-30T19:44:47Z
 x-okfit-integrity:
   generated:
-    body: 6f102158878d97ab
+    body: 8effbe38b844634b
   verified:
     by: human:spencer
     at: 2026-12-30T19:44:47Z
@@ -309,6 +309,13 @@ never runs conformance or lint checks (the `okfit context` section of
 `packages/cli/README.md`).
 
 Without `--trust`, `context` never loads the bundle and its `trust` field is `null`; that keeps it cheap enough for a hook that runs on every write. `index_exists` is `false` for a root `index.md` that is a symbolic link out of the bundle, or dangling (OKF 0.3 section 3.2), so the session-start hook never prints it. This is an `lstat` and a real-path check, still without loading the bundle. `okfit context --index-text` also reads the root `index.md`, confined to the bundle root (a link that leaves it, swapped in after the check, makes the index absent). It adds `index_text` (the first 2,000,000 bytes as UTF-8) and `index_bytes` (the whole size) to the JSON. Without the flag neither key is there. An index that exists but cannot be read (permission denied, a directory, a file that changed under the read) stays `index_exists: true` and adds `index_unreadable: true` with no text, so a caller says "could not be read" rather than "no index". The session-start hook is the caller that passes it, so the file it prints into an agent's context is read once, by the CLI, never opened again from the shell by path. `okfit context --trust` loads the bundle and fills `trust` with the counts of `concepts`, `drifted`, `stale` and `unverified`, plus `drifted_ids` and `stale_ids` (the first five of each, sorted). The session-start hook is the caller that passes it. In a project with no bundle (`index_exists: false`) `--trust` still exits `0` with `trust: null`, as plain `context` does. The human output adds a one-line drift legend when anything drifted.
+
+`okfit context --type <Type>` prints that type alone and in full: its description and guidance, its required keys, its fields with their allowed values, its scaffold and the sections of its body. It is for an agent that is about to write a concept, because the whole JSON is too long to read for that. The flag repeats, and the types come sorted by name, each once. The whole context's text omits the guidance; this one has it. With `--format json` it prints a `ContextTypesEnvelope` (schema 1) with the keys `schema`, `cli_version`, `bundle_root`, `config_path` and `types`. Each entry of `types` equals the entry in the whole envelope. The command exits `64` and prints no type in these cases:
+
+- The config does not declare one of the types. The message lists the ones it does declare.
+- `--trust` or `--index-text` is given too.
+- The project has no bundle of its own and `--bundle` names none. The message lists the bundles to name.
+- The bundle is invalid, or it is a mounted one that is not mounted.
 
 For a config that describes a bundle set and no bundle of its own, `bundle_root` and `index_path` are `null`, `index_exists` is `false`, and `profile`, `profile_requested` and `trust` are `null`. The text output says the project declares a bundle set with no bundle of its own and lists the bundles ([A missing mount is not mounted](../decisions/missing-mounts.md)).
 
