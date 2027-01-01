@@ -7,7 +7,7 @@ resource: okfit:plugin/pluginfinity.config.ts
 status: stable
 generated:
   by: okfit/claude-code
-  at: 2026-12-30T21:20:38Z
+  at: 2027-01-01T01:11:51Z
 tags:
   - architecture
 verified:
@@ -67,7 +67,7 @@ verified:
     at: 2026-12-30T19:44:47Z
 x-okfit-integrity:
   generated:
-    body: 2fa161fcffed77d7
+    body: b4be73c0b6b500ac
   verified:
     by: human:spencer
     at: 2026-12-30T19:44:47Z
@@ -123,8 +123,8 @@ checkouts, declared bundles, types, index, tags):
 1. **Header**: the bundle root and profile, the config path and the trust line
    (right after the config line).
 2. **How to work in this bundle**: at most ten lines. Before writing or editing a
-   concept, call `describe_vocabulary` (the type's required fields and authoring
-   guidance); to read, prefer `list_concepts`, `get_concept` and
+   concept, call `describe_vocabulary` with `types: ["<Type>"]` (the type's fields, guidance
+   and sections, which the tool leaves out of its answer unless the call names the type); to read, prefer `list_concepts`, `get_concept` and
    `concept_neighbors` over opening files, with a clause that a project with several
    bundles calls `list_bundles` first and passes `bundle`, and `okf://index` as the
    bundle's map; after editing, `validate_bundle`; `stale_report` for what needs

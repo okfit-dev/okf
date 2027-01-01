@@ -44,11 +44,11 @@ sources:
     title: The engine foundation epic.
 generated:
   by: okfit/claude-code
-  at: 2026-12-30T18:44:08Z
+  at: 2027-01-01T01:11:51Z
 status: stable
 x-okfit-integrity:
   generated:
-    body: baf0086868e68e8b
+    body: 534a1054188ee12e
   verified:
     by: human:spencer
     at: 2026-12-30T19:44:47Z
@@ -303,7 +303,7 @@ the walk) and facts over them.
   and for no other. The rule adds a finding where none was reported, so a bundle
   that cites an untracked file by name now gets `resource-untracked`; no stored
   parity report cites one.
-- **A check says what state it is in (Spencer).** A planned, disabled or unavailable check shows that status: `describeChecks` lists the registry with each check's id, source, scope, codes, kind, severity, `requires` and status. The statuses are one list (`CheckStatusName`): `implemented`, `planned`, `unavailable`, `disabled-by-config` when every code is `off` in every file, `disabled-by-front-end`, and `rule-code-disallowed` for a module of the project's own Markdown rules that was not imported. A plugin that did not load has no checks to list: it is in the list of plugins with its state and the reason. An `unavailable` check cannot run and must say why: `Check.make` refuses a reason with no visible text, and the entry carries it as `reason`, one plain line, which no other status has. A check a front end switched off has a marker of its own, which a check cannot declare; one that is already `planned` or `unavailable` keeps its status and reason. `describeConfigStates` lists each config file as `committed` or `rejected`. `okfit context` and `describe_vocabulary` carry both as `checks` and `config_states`, computed from the registry and the resolved config with no live engine. `Engine.checkStatus` adds the last run's age and reason for a root; no front end shows it, because only the language server keeps results and it has no context command. The validate envelope does not change.
+- **A check says what state it is in (Spencer).** A planned, disabled or unavailable check shows that status: `describeChecks` lists the registry with each check's id, source, scope, codes, kind, severity, `requires` and status. The statuses are one list (`CheckStatusName`): `implemented`, `planned`, `unavailable`, `disabled-by-config` when every code is `off` in every file, `disabled-by-front-end`, and `rule-code-disallowed` for a module of the project's own Markdown rules that was not imported. A plugin that did not load has no checks to list: it is in the list of plugins with its state and the reason. An `unavailable` check cannot run and must say why: `Check.make` refuses a reason with no visible text, and the entry carries it as `reason`, one plain line, which no other status has. A check a front end switched off has a marker of its own, which a check cannot declare; one that is already `planned` or `unavailable` keeps its status and reason. `describeConfigStates` lists each config file as `committed` or `rejected`. `okfit context` and `describe_vocabulary` carry both as `checks` (in `describe_vocabulary` only when `include` names it) and `config_states`, computed from the registry and the resolved config with no live engine. `Engine.checkStatus` adds the last run's age and reason for a root; no front end shows it, because only the language server keeps results and it has no context command. The validate envelope does not change.
 - **The report's `source` is an open string, and belongs to the code's definition (Spencer, 2026-12-21).** In published JSON a consumer must accept a `source` it does not know; the known values are documented (`KNOWN_SOURCES`). Inside okfit it stays a typed set, so a source that a count or a fold does not handle is a compile error. `codeSourceOf` looks the source up where the code is defined: a bare core code's own entry, else its core-owned family's (`CORE_CODE_NAMESPACES`, today `markdown/<alias>` with the source `markdown`), else `profile`. A core-owned family's finding is a lint finding: it is counted and folded as one.
 - **The markdown family is one check, not one per rule (issue 738).** `CoreChecks.markdown` declares every
   `markdown/<alias>` code and reads `Facts.Markdown` and `Facts.MarkdownSettings`. The rules share one reading of the
