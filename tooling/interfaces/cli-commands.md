@@ -7,7 +7,7 @@ resource: okfit:packages/cli/README.md
 status: stable
 generated:
   by: okfit/claude-code
-  at: 2027-01-01T06:27:40Z
+  at: 2027-01-01T22:53:28Z
 tags:
   - architecture
 verified:
@@ -101,7 +101,7 @@ verified:
     at: 2026-12-30T19:44:47Z
 x-okfit-integrity:
   generated:
-    body: 8effbe38b844634b
+    body: 25175628803328d8
   verified:
     by: human:spencer
     at: 2026-12-30T19:44:47Z
@@ -341,15 +341,16 @@ The checks of a plugin that did not load are not listed, because only its code k
 
 `config_states` lists each config file the command read as `{ path, tier, state, reason }`, `state` being `committed` or `rejected`; a malformed config file stops `context` before it can print, so every config file is `committed`. A plugin's module whose current text was refused is listed `rejected` with tier `plugin`, its path and the reason as one plain line. The path is cleaned of control characters and line breaks as the MCP server cleans every path it prints, because a plugin's directory is another party's name. The paths of the other tiers are the project's own and are printed as read. `codes` lists core's lint codes (`owner: "core"`, `source: "core.lint"`, with their default and description) beside those of the plugins (the human output prints only the plugins'). A set with no bundle of its own, or an invalid bundle, answers `checks: []`. The human output prints one line `check <id>: <status>` (`check <id>: unavailable (<reason>)` for an unavailable one) for each check that does not run as implemented (`check markdown: disabled-by-config` while every Markdown rule is `off`), a `config rejected (<tier>): <path>: <reason>` line per rejected source, and `checks: <n> implemented`. The SessionStart hook reads the JSON and picks its fields, so it is unaffected.
 
-The envelope also says where its vocabulary came from. `profile_plugin` is the plugin the profile is of and `profile_description` the profile's own words; both are `null` when `profile` is. `plugins` lists okfit's own plugin when the profile is one of its own, then every plugin the bundle's config declares, by name. Each is `{ name, origin, declared_as, version, state, reason }`:
+The envelope also says where its vocabulary came from. `profile_plugin` is the plugin the profile is of and `profile_description` the profile's own words; both are `null` when `profile` is. `plugins` lists okfit's own plugin when the profile is one of its own, then every plugin the bundle's config declares, by name. Each is `{ name, origin, declared_as, version, description, state, reason }`:
 
 - `origin` is `builtin`, `path` or `package`.
 - `declared_as` is the path or the package as the config writes it, and `null` for a built-in.
 - `version` is that of the installed package when it loaded, else the one the config declares. It is `null` when there is none.
+- `description` is what the plugin says it is, as one plain line. It is `null` when the plugin gives none or did not load.
 - `state` is `loaded`, `retained` (an earlier version runs, because the current text does not load) or `refused` (nothing of it is in force).
 - `reason` says why the state is not `loaded`, as one plain line, and is `null` when it is.
 
-The human output prints a `plugins:` block after the profile, one line for each plugin and a `why:` line under one that did not load. A profile whose plugin did not load reads `profile: (none) (requested recipes/cookbook, whose plugin did not load)`.
+The human output prints a `plugins:` block after the profile, one line for each plugin. Under it, a `description:` line says what the plugin is, and a `why:` line says why one did not load. A profile whose plugin did not load reads `profile: (none) (requested recipes/cookbook, whose plugin did not load)`.
 
 `codes` lists core's lint codes and the codes the plugins declare, each `{ code, owner, source, default, severity, description }`. `owner` is `core` or the plugin's name. A plugin's `code` is namespaced (`okfit/publication-drift`), and its `default` is the level the plugin gives it. `severity` is what it resolves to under the config with no override applied (`off` when the project turned it off). `source` is where a finding with it reports (the same open string as a check's).
 

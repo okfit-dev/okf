@@ -9,6 +9,7 @@
 * Updated okfit config file schema
 * Updated okfit-mcp — MCP tool and resource contract
 * Updated okfit CLI — validate, init, context, verify, query, sync, lint, graph, stale, style
+* Updated Engine
 
 ## 2026-12-31
 
