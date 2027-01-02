@@ -1,5 +1,10 @@
 # Log
 
+## 2027-01-02
+
+* Added Evals have a repository of their own, apart from the integration worlds
+* Updated Integration worlds, from okfit's own repository to a city-guide organization
+
 ## 2027-01-01
 
 * Updated A check is declared in core as data with an Effect run, and the engine reruns it by what it read

@@ -7,6 +7,7 @@ okfit's shared [OKF](https://github.com/open-knowledge-format/open-knowledge-for
 | [`tooling`](tooling/index.md) | The [okfit monorepo](https://github.com/okfit-dev/okfit), and what affects several of okfit's repositories |
 | [`website`](website/index.md) | [okfit.dev](https://okfit.dev), the documentation site |
 | [`marketplace`](marketplace/index.md) | The [plugin marketplace](https://github.com/okfit-dev/skills) |
+| [`evals`](evals/index.md) | The [evals](https://github.com/okfit-dev/evals) that score how well an agent works with the plugin |
 
 Every okfit repository can mount all of them. Add a bundle when it has its first page.
 

@@ -1,7 +1,7 @@
 ---
 type: Roadmap
 title: Integration worlds, from okfit's own repository to a city-guide organization
-description: "The forward work for the end-state-first work model: an okfit-dev/integration repository whose world branches hold a bundle set and the report okfit is expected to produce, run against by okfit-dev/action's integration tests and the plugin evals. World one is okfit's own repository; a far-future world, open-city, exercises plugin loading, shared facets and document-domain rules."
+description: "The forward work for the end-state-first work model: an okfit-dev/integration repository whose worlds hold a bundle set and the report okfit is expected to produce, for okfit-dev/action's integration tests to run against. World one is okfit's own repository; a far-future world, open-city, exercises plugin loading, shared facets and document-domain rules."
 status: draft
 x-okfit-gate: okfit-dev/integration has a world one branch (okfit's own repository) with an expected report, and okfit-dev/action's integration tests run against it and fail on a difference.
 stale_after: 2027-02-13T00:00:00Z
@@ -16,10 +16,10 @@ sources:
     last_modified: "2026-12-13"
 generated:
   by: okfit/claude-code
-  at: 2026-12-30T18:44:08Z
+  at: 2027-01-02T01:55:43Z
 x-okfit-integrity:
   generated:
-    body: fed29cb594034116
+    body: 00b6741b9299965d
 ---
 
 # Integration worlds, from okfit's own repository to a city-guide organization
@@ -37,20 +37,15 @@ worlds will measure.
 
 The `okfit-dev` GitHub organization was created on 2026-12-13 in the savvy-web
 enterprise and is managed from savvy-web/infra.[^owner-2026-12-13] Its repository
-`okfit-dev/integration` holds the worlds, one `world/<name>` branch each: a
-bundle set in a given state plus `expected/`, the report okfit is expected to produce on it.
-On 2026-12-22 its `main` documents that layout and no world exists yet.
-The integration tests of `okfit-dev/action` and the plugin evals are to run against
-these branches, so that a difference between the produced and the expected report
-fails a test.
+`okfit-dev/integration` holds the worlds. A world is a project at a fixed commit, on a `world/<name>` branch there or in another repository. The reports that okfit is expected to produce on it are on `main`, in `worlds/<name>/expected/`.
+
+Four worlds exist: `okfit-repo`, `broken`, `city-guide` and `city-visitor`. `pnpm worlds check` there runs an okfit on them and shows every difference. The integration tests of `okfit-dev/action` are to run against them too, and do not yet. The evals of the agent plugin have [a repository and fixtures of their own](../decisions/evals-repository.md).
 
 ## Worlds
 
 ### World one: okfit's own repository
 
-Its expected results are known today, so it pins current behavior first. It is
-the cheapest world to build, and it gives the expected-report format its first
-user.
+Built, as `okfit-repo`. Its expected results were known, so it pins current behavior first, and it gave the format of the expected reports its first user.
 
 ### A far-future world: open-city
 
@@ -65,6 +60,8 @@ format plugin declares the types and facets:
 - Body rules: a Restaurant needs a Description of at least N words; Menu is
   optional; Sightseeing may have "Prepare for Your Trip".
 
+Part of it is built: `city-guide` and `city-visitor` use the published plugin `@okfit/city-guides`, which has these types, and a neighborhood list in each bundle's config.
+
 It exercises:
 
 - Plugin loading. Decided since: a plugin is one module that the project declares, and declaring it is trusting it ([the Decision](../decisions/declared-plugins.md)).
@@ -78,10 +75,7 @@ It exercises:
 ## Next steps
 
 1. **The representation pass.** Stub facts and checks, reporting not implemented, for what is still ahead: markdownlint-style rules (issue 738) and STE (issue 743). Multi-bundle mounts and plugins are built.
-2. **The expected-report format.** What a world stores as the report okfit
-   should produce, and how a run compares to it.
-3. **World one.** Build the branch from okfit's own repository and pin today's
-   report.
+2. **The tests of the action.** Run the integration tests of `okfit-dev/action` against world one, and fail on a difference. That closes the gate.
 
 Later worlds are added when a feature's end state needs one; open-city is held
 as the far end that tests the design, not as queued work.
